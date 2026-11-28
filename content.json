@@ -87,7 +87,24 @@
       "toast_fail": "Nusxalab bo'lmadi. Matnni belgilab, qo'lda nusxalang.",
       "st_proj": "Loyihalar",
       "pj_code": "GitHub'da ko'rish",
-      "pj_private": "Yopiq repozitoriy. Kirish uchun menga yozing."
+      "pj_private": "Yopiq repozitoriy. Kirish uchun menga yozing.",
+      "b_title": "Signalizatsiya demosi",
+      "b_demo": "demo",
+      "b_hint": "Blokni bosing: yo'l buziladi va svetoforlar qanday javob berishini ko'rasiz.",
+      "b_held": "To'xtatilgan poyezdlar",
+      "b_delay": "Kechikish",
+      "b_ai": "AI maslahatchi",
+      "b_ok": "Barcha bloklar bo'sh. Poyezdlar oraliqni saqlab yuribdi.",
+      "b_f0": "Ishdan chiqqan blok: {b}. Yaqinlashayotgan poyezdlar qizil signalda to'xtaydi.",
+      "b_f1": "Ishdan chiqqan blok: {b}. Qizil signalda to'xtaganlar: {n}. Maslahat: yo'lning oldingi qismida tezlikni kamaytiring va eng yaqin o'tkazish yo'liga yo'naltiring.",
+      "b_go": "Yur",
+      "b_hold": "To'xta",
+      "b_block": "{n}-blok: yo'lni buzish yoki tiklash",
+      "b_s1": "Toshkent",
+      "b_s2": "Samarqand",
+      "pj_s_code": "Ochiq kod",
+      "pj_s_app": "Ilova havolasi",
+      "pj_s_priv": "Yopiq"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
@@ -169,7 +186,24 @@
       "toast_fail": "Не удалось скопировать. Выделите текст и скопируйте вручную.",
       "st_proj": "Проектов",
       "pj_code": "Открыть на GitHub",
-      "pj_private": "Закрытый репозиторий. Доступ по запросу."
+      "pj_private": "Закрытый репозиторий. Доступ по запросу.",
+      "b_title": "Демо сигнализации",
+      "b_demo": "демо",
+      "b_hint": "Нажмите на блок-участок: путь выйдет из строя, и вы увидите, как отреагируют светофоры.",
+      "b_held": "Задержано поездов",
+      "b_delay": "Задержка",
+      "b_ai": "AI-советник",
+      "b_ok": "Все блок-участки свободны. Поезда держат интервал.",
+      "b_f0": "Выведен из работы блок: {b}. Приближающиеся поезда остановятся на красном сигнале.",
+      "b_f1": "Выведен из работы блок: {b}. Остановлено красным сигналом: {n}. Совет: снизить скорость на подходе и направить поезда на ближайший обгонный путь.",
+      "b_go": "Ход",
+      "b_hold": "Стоп",
+      "b_block": "Блок {n}: вывести путь из строя или восстановить",
+      "b_s1": "Ташкент",
+      "b_s2": "Самарканд",
+      "pj_s_code": "Открытый код",
+      "pj_s_app": "Ссылка на приложение",
+      "pj_s_priv": "Закрытый"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
@@ -251,7 +285,24 @@
       "toast_fail": "Couldn't copy. Select the text and copy it manually.",
       "st_proj": "Projects",
       "pj_code": "View on GitHub",
-      "pj_private": "Private repository. Ask me for access."
+      "pj_private": "Private repository. Ask me for access.",
+      "b_title": "Signalling demo",
+      "b_demo": "demo",
+      "b_hint": "Click a block to break the track and watch how the signals react.",
+      "b_held": "Trains held",
+      "b_delay": "Delay",
+      "b_ai": "AI advisor",
+      "b_ok": "All blocks are free. Trains keep their spacing.",
+      "b_f0": "Out of service: block {b}. Approaching trains will stop at the red signal.",
+      "b_f1": "Out of service: block {b}. Held at red signals: {n}. Advice: reduce speed upstream and reroute via the nearest loop.",
+      "b_go": "Go",
+      "b_hold": "Hold",
+      "b_block": "Block {n}: break or restore the track",
+      "b_s1": "Tashkent",
+      "b_s2": "Samarkand",
+      "pj_s_code": "Open code",
+      "pj_s_app": "App link",
+      "pj_s_priv": "Private"
     }
   },
   "edu": [
@@ -606,9 +657,9 @@
         "en": "Radio-electronic Devices and Systems department portal"
       },
       "o": {
-        "uz": "Toshkent davlat transport universitetidagi kafedraning akademik portali. O'qituvchilar portfolio yuritadi va hujjat yuklaydi, KPI paneli natijalarni kuzatadi, ma'murlar yangiliklar, dasturlar va laboratoriyalarni boshqaradi.",
-        "ru": "Академический портал кафедры Ташкентского государственного транспортного университета. Преподаватели ведут портфолио и загружают документы, панель KPI отслеживает результаты, администраторы управляют новостями, программами и лабораториями.",
-        "en": "The academic portal of a department at Tashkent State Transport University. Teachers keep portfolios and upload documents, a KPI dashboard tracks results, and administrators manage news, programs and labs."
+        "uz": "Toshkent davlat transport universitetidagi kafedramning akademik portali. O'qituvchilar portfolio yuritadi va hujjat yuklaydi, KPI paneli natijalarni kuzatadi, ma'murlar yangiliklar, dasturlar va laboratoriyalarni boshqaradi.",
+        "ru": "Академический портал моей кафедры в Ташкентском государственном транспортном университете. Преподаватели ведут портфолио и загружают документы, панель KPI отслеживает результаты, администраторы управляют новостями, программами и лабораториями.",
+        "en": "The academic portal of my department at Tashkent State Transport University. Teachers keep portfolios and upload documents, a KPI dashboard tracks results, and administrators manage news, programs and labs."
       },
       "x": "React, TypeScript, Gemini API"
     }

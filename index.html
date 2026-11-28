@@ -21,12 +21,14 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap">
 <style>
 :root {
   --bg: #040A13; --bg-2: #07111F; --panel: #0A1728; --panel-2: #0E1F36; --line: #17304D;
   --text: #EAF4FF; --muted: #93ADCB; --signal: #38D2FF; --signal-2: #1B8CFF; --lamp: #FFC25A;
   --glow: rgba(56, 210, 255, 0.22); --on-signal: #02101C; --nav-bg: rgba(6, 15, 28, 0.72);
+  --go: #3DDC97; --caution: #FFC25A; --stop: #FF5C5C;
+  --font-m: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-d: "Unbounded", "Onest", "Segoe UI", Arial, sans-serif;
   --font-b: "Onest", "Segoe UI", Arial, sans-serif;
   color-scheme: dark;
@@ -35,6 +37,7 @@
   --bg: #F3F7FC; --bg-2: #E9F0F9; --panel: #FFFFFF; --panel-2: #EEF4FB; --line: #D3DFEE;
   --text: #0A1B2E; --muted: #4D6685; --signal: #0A6FD1; --signal-2: #1B8CFF; --lamp: #B36A00;
   --glow: rgba(10, 111, 209, 0.16); --on-signal: #FFFFFF; --nav-bg: rgba(255, 255, 255, 0.78);
+  --go: #0E8F5F; --caution: #A86200; --stop: #D12F3B;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -66,6 +69,7 @@ ul { padding: 0; list-style: none; }
 .links a { flex: none; padding: 7px 12px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 0.2s, background 0.2s; }
 .links a:hover { color: var(--text); }
 .links a.on { color: var(--signal); background: var(--glow); }
+.links a.on::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--go); box-shadow: 0 0 8px var(--go); vertical-align: 1px; }
 .ctl { flex: none; display: flex; align-items: center; gap: 6px; padding-left: 6px; border-left: 1px solid var(--line); }
 .lg { display: flex; padding: 2px; border-radius: 999px; background: var(--panel-2); }
 .lg button { border: 0; background: transparent; padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
@@ -74,9 +78,9 @@ ul { padding: 0; list-style: none; }
 .theme-ic { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--text); background: linear-gradient(90deg, var(--text) 50%, transparent 50%); }
 
 /* Hero: always a night scene, whatever the page theme */
-.hero { --text: #EAF4FF; --muted: #9FB7D4; --line: #1B3A5E; --signal: #38D2FF; --signal-2: #1B8CFF; --lamp: #FFC25A; --glow: rgba(56, 210, 255, 0.22); --on-signal: #02101C;
+.hero { --text: #EAF4FF; --muted: #9FB7D4; --line: #1B3A5E; --signal: #38D2FF; --signal-2: #1B8CFF; --lamp: #FFC25A; --glow: rgba(56, 210, 255, 0.22); --on-signal: #02101C; --go: #3DDC97; --caution: #FFC25A; --stop: #FF5C5C;
   position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 70px; background: #040A13; color: var(--text); overflow: hidden; isolation: isolate; }
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; opacity: 0.75; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 10, 19, 0.86) 0%, rgba(4, 10, 19, 0.5) 38%, rgba(4, 10, 19, 0) 64%); }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: -1; background: linear-gradient(to bottom, transparent, #040A13); pointer-events: none; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: center; }
@@ -149,8 +153,9 @@ html:not(.js) .sec-h::after { width: 72px; }
 html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 
 /* Cards with a light that follows the pointer */
-.card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); padding: 24px; transition: border-color 0.25s, transform 0.25s; }
+.card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 24px; transition: border-color 0.25s, transform 0.25s; }
 .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 65%); }
+.card::after { content: ""; position: absolute; left: 22px; top: 0; width: 30px; height: 2px; background: var(--signal); opacity: 0.85; }
 .card:hover { border-color: var(--signal); }
 .card:hover::before { opacity: 1; }
 
@@ -191,20 +196,47 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 /* Projects and awards */
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
 .grid.big { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.pj { padding: 30px; display: flex; flex-direction: column; min-height: 220px; }
-.pj .d, .aw .d { color: var(--signal); font: 600 12px/1.4 var(--font-d); }
-.pj h3 { margin-top: 14px; font: 700 clamp(1.2rem, 2.2vw, 1.6rem)/1.25 var(--font-d); letter-spacing: -0.01em; }
-.pj p { margin-top: 12px; color: var(--muted); }
-.pj .go { margin-top: auto; padding-top: 22px; }
-.pj .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.pj .tags li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--muted); }
-.pj .priv { margin-top: auto; padding-top: 22px; font-size: 13.5px; }
+.plist { border-top: 1px solid var(--line); }
+.prow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 190px; gap: 10px 32px; padding: 30px 8px; border-bottom: 1px solid var(--line); transition: background 0.3s; }
+.prow:hover { background: linear-gradient(90deg, var(--glow), transparent 70%); }
+.p-meta .d { color: var(--signal); font: 600 12px/1.4 var(--font-d); }
+.lamp { display: flex; align-items: center; gap: 9px; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.lamp::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lc); box-shadow: 0 0 10px var(--lc); }
+.lamp.go { --lc: var(--go); } .lamp.caution { --lc: var(--caution); }
+.p-main h3 { font: 700 clamp(1.15rem, 2.1vw, 1.5rem)/1.25 var(--font-d); letter-spacing: -0.01em; }
+.p-main p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tags li { border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; font: 500 12px/1.6 var(--font-m); color: var(--muted); }
+.p-act { justify-self: end; text-align: right; font-size: 13.5px; color: var(--muted); }
+.aw .d { color: var(--signal); font: 600 12px/1.4 var(--font-d); }
 .go a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 .go a::after { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(0 40%, 62% 40%, 62% 18%, 100% 50%, 62% 82%, 62% 60%, 0 60%); transition: transform 0.2s; }
 .go a:hover::after { transform: translateX(5px); }
 .aw { padding: 18px 20px; }
 .aw h3 { margin-top: 8px; font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .aw p { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
+
+/* Signalling board in the hero */
+.board { margin-top: clamp(40px, 6vw, 72px); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, rgba(10, 23, 40, 0.82), rgba(6, 15, 28, 0.92)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9); }
+html:not(.js) .board { display: none; }
+.b-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.b-title { font: 600 0.95rem/1.2 var(--font-d); }
+.b-chip { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 11px/1 var(--font-m); color: var(--muted); }
+.b-hint { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
+.b-track { position: relative; height: 172px; }
+.b-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.b-blocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-inline: 28px; }
+.b-blocks button { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
+.b-blocks button:hover { background: rgba(56, 210, 255, 0.08); }
+.b-blocks button[aria-pressed="true"] { background: rgba(255, 92, 92, 0.1); }
+.b-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
+.b-kpi { display: flex; gap: 28px; margin: 0; }
+.b-kpi dt { font-size: 12.5px; color: var(--muted); }
+.b-kpi dd { margin: 2px 0 0; font: 600 1.5rem/1.1 var(--font-m); }
+.b-adv-wrap { min-width: 0; }
+.b-ai { display: block; margin-bottom: 4px; font: 500 11px/1 var(--font-m); color: var(--signal); }
+.b-adv { font-size: 0.95rem; line-height: 1.5; min-height: 2.9em; }
+.b-net canvas { width: 210px; height: 76px; display: block; }
 
 /* Publications */
 .pubs { border-top: 1px solid var(--line); }
@@ -252,6 +284,14 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
   .bento .card:nth-child(2), .bento .card:nth-child(3) { grid-column: span 6; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand + .links { margin-left: 0; }
+}
+@media (max-width: 800px) {
+  .prow { grid-template-columns: minmax(0, 1fr); padding: 26px 4px; }
+  .p-act { justify-self: start; text-align: left; }
+  .b-hint { margin-left: 0; width: 100%; }
+  .b-track { height: 136px; }
+  .b-blocks { margin-inline: 16px; }
+  .b-foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .pub { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -317,6 +357,19 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
         <span class="orbit" aria-hidden="true"><i></i></span>
       </figure>
     </div>
+    <section class="board" aria-labelledby="bTitle">
+      <div class="b-head">
+        <h2 class="b-title" id="bTitle" data-i18n="b_title"></h2>
+        <span class="b-chip" data-i18n="b_demo"></span>
+        <p class="b-hint" data-i18n="b_hint"></p>
+      </div>
+      <div class="b-track" id="bTrack"><canvas id="trk" aria-hidden="true"></canvas><div class="b-blocks" id="bBlocks"></div></div>
+      <div class="b-foot">
+        <dl class="b-kpi"><div><dt data-i18n="b_held"></dt><dd id="kHeld">0</dd></div><div><dt data-i18n="b_delay"></dt><dd id="kDelay">0:00</dd></div></dl>
+        <div class="b-adv-wrap"><span class="b-ai" data-i18n="b_ai"></span><p class="b-adv" id="bAdv" role="status"></p></div>
+        <div class="b-net"><canvas id="net" aria-hidden="true"></canvas></div>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -354,7 +407,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 
   <section class="sec" id="projects"><div class="wrap">
     <div class="sec-h rv"><h2 data-i18n="n_proj"></h2><p data-i18n="tz_proj"></p></div>
-    <div class="grid big" id="projBody"></div>
+    <ul class="plist" id="projBody"></ul>
   </div></section>
 
   <section class="sec" id="publications"><div class="wrap">
@@ -390,7 +443,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
-  /* ================= Hero scene: a neural network that decides, above a faint railway ================= */
+  /* ================= Hero scene: a quiet neural network behind the hero ================= */
   function initScene(canvas, hero) {
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -445,7 +498,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
     function draw(now) {
       var t = reduce ? 2.2 : (now - t0) / 1000, L = layers.length, i, k;
       px += (tx - px) * 0.05; py += (ty - py) * 0.05;
-      var hy = H * 0.8, gh = H - hy, vx = W * (0.5 + px * 0.03), wk = W * 0.1;
+      var hy = H;
 
       // night sky, horizon glow
       var sky = ctx.createLinearGradient(0, 0, 0, hy);
@@ -463,27 +516,6 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 
       // the forward pass: a wave of activation sweeps layer by layer, then starts again
       var period = 5.4, span = L - 1 + 2.6, wf = ((t % period) / period) * span - 0.9;
-      var decision = Math.exp(-Math.pow(wf - (L - 1), 2) / 0.9);   // 1 when the last layer fires
-
-      // ground and rails; the rails brighten when the network reaches its decision
-      var ground = ctx.createLinearGradient(0, hy, 0, H);
-      ground.addColorStop(0, "#0C2342"); ground.addColorStop(1, "#040B16");
-      ctx.fillStyle = ground; ctx.fillRect(0, hy, W, gh + 2);
-      ctx.fillStyle = "rgba(" + SIG + "," + (0.3 + 0.35 * decision).toFixed(3) + ")"; ctx.fillRect(0, hy - 0.5, W, 1);
-      var sp = 1.6, off = (t * 3.2) % sp, FAR = 40;
-      for (k = 0; k < FAR / sp; k++) {
-        var Z = 1 + k * sp - off; if (Z < 1) continue;
-        var y = hy + gh / Z, hw = 2.7 * wk / Z, al = Math.min(1, 1.6 / Math.sqrt(Z)) * 0.42;
-        ctx.strokeStyle = "rgba(120,170,220," + al.toFixed(3) + ")";
-        ctx.lineWidth = Math.max(0.8, 6 / Z);
-        ctx.beginPath(); ctx.moveTo(vx - hw, y); ctx.lineTo(vx + hw, y); ctx.stroke();
-      }
-      [-1, 1].forEach(function (sd) {
-        var g = ctx.createLinearGradient(0, hy, 0, H);
-        g.addColorStop(0, "rgba(" + SIG + ",0.15)"); g.addColorStop(1, "rgba(" + SIG + "," + (0.5 + 0.5 * decision).toFixed(3) + ")");
-        ctx.strokeStyle = g; ctx.lineWidth = 2.6; ctx.shadowColor = "rgba(" + SIG + ",0.9)"; ctx.shadowBlur = 4 + 12 * decision;
-        ctx.beginPath(); ctx.moveTo(vx + sd * 2 * wk / FAR, hy + gh / FAR); ctx.lineTo(vx + sd * 2 * wk, H); ctx.stroke(); ctx.shadowBlur = 0;
-      });
 
       // node positions: slow drift, parallax, and a pull toward the pointer
       for (i = 0; i < nodes.length; i++) {
@@ -667,16 +699,20 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
     function rProjects() {
       var b = $("projBody"); b.textContent = "";
       PROJ.forEach(function (it) {
-        var c = card("pj"); c.appendChild(el("span", "d", plate(it)));
-        c.appendChild(titleNode(it, "h3")); if (it.o) c.appendChild(el("p", null, V(it.o)));
+        var r = el("li", "prow");
+        var m = el("div", "p-meta"); m.appendChild(el("span", "d", plate(it)));
+        var gh = /github\.com/i.test(it.u || "");
+        m.appendChild(el("span", "lamp " + (it.u ? "go" : "caution"), T(gh ? "pj_s_code" : (it.u ? "pj_s_app" : "pj_s_priv"))));
+        var mn = el("div", "p-main"); mn.appendChild(titleNode(it, "h3")); if (it.o) mn.appendChild(el("p", null, V(it.o)));
         if (it.x) {
           var tg = el("ul", "tags");
           V(it.x).split(",").forEach(function (s) { s = s.trim(); if (s) tg.appendChild(el("li", null, s)); });
-          c.appendChild(tg);
+          mn.appendChild(tg);
         }
-        if (it.u) { var g = el("div", "go"); g.appendChild(link(/github\.com/i.test(it.u) ? T("pj_code") : T("open"), it.u)); c.appendChild(g); }
-        else c.appendChild(el("p", "priv", T("pj_private")));
-        b.appendChild(rv(c));
+        var ac = el("div", "p-act");
+        if (it.u) { var g = el("div", "go"); g.appendChild(link(gh ? T("pj_code") : T("open"), it.u)); ac.appendChild(g); }
+        else ac.textContent = T("pj_private");
+        r.appendChild(m); r.appendChild(mn); r.appendChild(ac); b.appendChild(rv(r));
       });
     }
     function rPubs() {
@@ -765,6 +801,200 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
     }
     function startTyping() { clearTimeout(tTimer); tIdx = 0; tPos = 0; tDel = false; typedEl.textContent = ""; typeTick(); }
 
+    /* ---------- Signalling board: automatic block signalling with a small advisor ---------- */
+    function initBoard() {
+      var cv = $("trk"), nv = $("net"), host = $("bTrack"), blocksEl = $("bBlocks"), advEl = $("bAdv"), kHeld = $("kHeld"), kDelay = $("kDelay");
+      var ctx = cv.getContext("2d"), nctx = nv.getContext("2d");
+      var N = 10, VMAX = 0.5, ACC = 0.45, DEC = 0.7, LEN = 0.55;
+      var GO = "61,220,151", CAU = "255,194,90", STOP = "255,92,92", SIG = "56,210,255";
+      var fail = [], occ = [], buttons = [], i;
+      for (i = 0; i < N; i++) { fail.push(false); occ.push(false); }
+      var trains = [{ p: 1.3, v: VMAX, a: 2 }, { p: 4.6, v: VMAX, a: 2 }, { p: 7.9, v: VMAX, a: 2 }];
+      var W = 0, H = 0, NW = 0, NH = 0, dpr = 1, padX = 28, running = false, raf = 0, last = 0;
+      var delay = 0, held = 0, avgV = VMAX, shownHeld = -1, shownDelay = "", advSig = null, hold = 0.1;
+
+      function mod(a) { return ((a % N) + N) % N; }
+      function busy() {
+        var k, b = [];
+        for (k = 0; k < N; k++) occ[k] = false;
+        trains.forEach(function (t) { occ[Math.floor(mod(t.p))] = true; occ[Math.floor(mod(t.p - LEN))] = true; });
+        for (k = 0; k < N; k++) b.push(occ[k] || fail[k]);
+        return b;
+      }
+      // 0 red, 1 yellow, 2 green: a signal protects the block behind it and warns about the next one
+      function aspect(b, k) { return b[k] ? 0 : (b[(k + 1) % N] ? 1 : 2); }
+
+      function step(dt) {
+        var b = busy(), h = 0, sum = 0;
+        trains.forEach(function (t) {
+          var q = mod(t.p), hb = Math.floor(q), nb = (hb + 1) % N, dist = hb + 1 - q;
+          var a = aspect(b, nb), target = VMAX;
+          if (a === 0) target = dist < 0.05 ? 0 : Math.min(VMAX, Math.sqrt(2 * DEC * 0.8 * (dist - 0.05)));
+          else if (a === 1) target = VMAX * 0.55;
+          if (t.v < target) t.v = Math.min(target, t.v + ACC * dt); else t.v = Math.max(target, t.v - DEC * 1.6 * dt);
+          t.p = mod(t.p + t.v * dt); t.a = a;
+          if (a === 0 && t.v < 0.04) h++;
+          sum += t.v;
+        });
+        held = h; avgV = sum / trains.length;
+        if (fail.some(Boolean)) delay += dt * h; else delay = Math.max(0, delay - dt * 4);
+      }
+
+      function xOf(p) { return padX + (W - 2 * padX) * p / N; }
+      function lamp(x, y, rgb, on, r) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283);
+        ctx.fillStyle = "rgba(" + rgb + "," + (on ? 1 : 0.13) + ")";
+        if (on) { ctx.shadowColor = "rgb(" + rgb + ")"; ctx.shadowBlur = 12; }
+        ctx.fill(); ctx.shadowBlur = 0;
+      }
+      function seg(a, c, ty, hh) {
+        var x0 = xOf(a), x1 = xOf(c);
+        ctx.fillStyle = "#38D2FF"; ctx.fillRect(x0, ty - hh / 2, Math.max(2, x1 - x0), hh);
+      }
+
+      function draw(now) {
+        var k, b = busy(), sc = W > 760 ? 1.25 : 1, ty = Math.round(H * 0.58), pulse = 0.55 + 0.45 * Math.sin(now / 380);
+        ctx.clearRect(0, 0, W, H);
+        ctx.font = "500 10.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center";
+        // track circuits: white when free, red when occupied or broken
+        for (k = 0; k < N; k++) {
+          var x0 = xOf(k) + 3, x1 = xOf(k + 1) - 3, xc = (x0 + x1) / 2;
+          var bad = fail[k], red = occ[k] || bad;
+          ctx.strokeStyle = red ? "rgba(" + STOP + "," + (bad ? 0.55 + 0.4 * pulse : 0.95) + ")" : "rgba(150,215,255,0.5)";
+          ctx.lineWidth = 1.7; ctx.setLineDash(bad ? [7, 5] : []);
+          if (red) { ctx.shadowColor = "rgba(" + STOP + ",0.9)"; ctx.shadowBlur = 8; }
+          [-3, 3].forEach(function (o) { ctx.beginPath(); ctx.moveTo(x0, ty + o); ctx.lineTo(x1, ty + o); ctx.stroke(); });
+          ctx.shadowBlur = 0; ctx.setLineDash([]);
+          if (bad) {
+            ctx.strokeStyle = "rgba(" + STOP + ",0.95)"; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(xc - 5, ty - 19); ctx.lineTo(xc + 5, ty - 9); ctx.moveTo(xc + 5, ty - 19); ctx.lineTo(xc - 5, ty - 9); ctx.stroke();
+          }
+          ctx.fillStyle = bad ? "rgba(" + STOP + ",0.95)" : "rgba(147,173,203,0.8)";
+          ctx.fillText(String(k + 1), xc, ty + 28);
+        }
+        // insulated joints
+        ctx.strokeStyle = "rgba(147,173,203,0.45)"; ctx.lineWidth = 1;
+        for (k = 0; k <= N; k++) { ctx.beginPath(); ctx.moveTo(xOf(k), ty - 9); ctx.lineTo(xOf(k), ty + 9); ctx.stroke(); }
+        // signals
+        for (k = 0; k < N; k++) {
+          var sx = xOf(k), a = aspect(b, k);
+          ctx.strokeStyle = "rgba(147,173,203,0.55)"; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(sx, 11 + 38 * sc); ctx.lineTo(sx, ty - 10); ctx.stroke();
+          ctx.fillStyle = "rgba(4,10,19,0.92)"; ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(sx - 7 * sc, 12, 14 * sc, 38 * sc, 5 * sc); else ctx.rect(sx - 7 * sc, 12, 14 * sc, 38 * sc);
+          ctx.fill(); ctx.strokeStyle = "rgba(147,173,203,0.5)"; ctx.stroke();
+          lamp(sx, 12 + 9 * sc, GO, a === 2, 4.2 * sc); lamp(sx, 12 + 19 * sc, CAU, a === 1, 4.2 * sc); lamp(sx, 12 + 29 * sc, STOP, a === 0, 4.2 * sc);
+        }
+        // trains
+        trains.forEach(function (t) {
+          var head = mod(t.p), tail = mod(t.p - LEN);
+          ctx.shadowColor = "rgba(" + SIG + ",0.8)"; ctx.shadowBlur = 12;
+          if (tail > head) { seg(tail, N, ty, 12 * sc); seg(0, head, ty, 12 * sc); } else seg(tail, head, ty, 12 * sc);
+          ctx.shadowBlur = 0;
+          var hx = xOf(head);
+          ctx.fillStyle = "rgba(255,255,255,0.55)";
+          for (var w = 1; w < 4; w++) { var wx = xOf(mod(t.p - LEN * w / 4)); ctx.fillRect(wx - 2, ty - 2.5, 4, 3); }
+          ctx.fillStyle = "rgb(" + CAU + ")"; ctx.shadowColor = "rgba(" + CAU + ",0.95)"; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(hx, ty, 3, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+        });
+        // stations at both ends of the corridor
+        ctx.font = "500 11.5px Onest, 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "rgba(147,173,203,0.95)";
+        ctx.textAlign = "left"; ctx.fillText(T("b_s1"), padX, H - 10);
+        ctx.textAlign = "right"; ctx.fillText(T("b_s2"), W - padX, H - 10);
+        drawNet();
+      }
+
+      // a small network that reads the line state and outputs go or hold
+      function sig(x) { return 1 / (1 + Math.exp(-x)); }
+      var W1 = [[2.2, 0.8, 0.5], [0.6, 2.0, 1.2], [1.4, 1.1, 2.1], [0.3, 0.9, 1.6]];
+      function drawNet() {
+        var nf = fail.some(Boolean) ? 1 : 0.1;
+        var inp = [nf, Math.min(1, held / 2), Math.min(1, 1 - avgV / VMAX)];
+        var hid = W1.map(function (r) { return sig(r[0] * inp[0] + r[1] * inp[1] + r[2] * inp[2] - 1.1); });
+        var tgt = sig(2.6 * (hid[0] * 0.9 + hid[1] * 0.7 + hid[2] * 0.8 + hid[3] * 0.5 - 1.2));
+        hold += (tgt - hold) * 0.12;
+        var out = [1 - hold, hold], cols = [GO, STOP], L = [inp, hid, out];
+        var lx = [14, NW * 0.42, NW - 62], top = 12, bot = NH - 12, pos = [];
+        nctx.clearRect(0, 0, NW, NH);
+        L.forEach(function (layer, li) {
+          pos[li] = layer.map(function (v, ni) { return { x: lx[li], y: layer.length === 1 ? NH / 2 : top + (bot - top) * ni / (layer.length - 1), v: v }; });
+        });
+        for (var li = 0; li < 2; li++) pos[li].forEach(function (a) { pos[li + 1].forEach(function (c) {
+          nctx.strokeStyle = "rgba(" + SIG + "," + (0.07 + 0.38 * a.v * c.v).toFixed(3) + ")"; nctx.lineWidth = 1;
+          nctx.beginPath(); nctx.moveTo(a.x, a.y); nctx.lineTo(c.x, c.y); nctx.stroke();
+        }); });
+        pos.forEach(function (layer, li) { layer.forEach(function (n, ni) {
+          var c = li === 2 ? cols[ni] : SIG;
+          nctx.fillStyle = "rgba(" + c + "," + (0.25 + 0.75 * n.v).toFixed(3) + ")";
+          if (n.v > 0.5) { nctx.shadowColor = "rgb(" + c + ")"; nctx.shadowBlur = 10; }
+          nctx.beginPath(); nctx.arc(n.x, n.y, li === 2 ? 5 : 3.6, 0, 6.283); nctx.fill(); nctx.shadowBlur = 0;
+        }); });
+        nctx.font = "600 11px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"; nctx.textAlign = "left"; nctx.textBaseline = "middle";
+        [T("b_go"), T("b_hold")].forEach(function (s, ni) {
+          nctx.fillStyle = "rgba(" + cols[ni] + "," + (0.45 + 0.55 * out[ni]).toFixed(3) + ")";
+          nctx.fillText(s, lx[2] + 12, pos[2][ni].y);
+        });
+      }
+
+      function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+      function syncText(force) {
+        var list = [], k;
+        for (k = 0; k < N; k++) if (fail[k]) list.push(k + 1);
+        var key = list.join(",") + "|" + held;
+        if (force || key !== advSig) {
+          advSig = key;
+          advEl.textContent = !list.length ? T("b_ok")
+            : (held ? T("b_f1") : T("b_f0")).replace("{b}", list.join(", ")).replace("{n}", String(held));
+        }
+        if (held !== shownHeld) { shownHeld = held; kHeld.textContent = String(held); }
+        var d = fmt(delay); if (d !== shownDelay) { shownDelay = d; kDelay.textContent = d; }
+      }
+
+      function layout() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = host.clientWidth; H = host.clientHeight; NW = nv.clientWidth; NH = nv.clientHeight;
+        padX = parseFloat(getComputedStyle(blocksEl).marginLeft) || 28;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        nv.width = Math.round(NW * dpr); nv.height = Math.round(NH * dpr); nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        draw(performance.now());
+      }
+
+      function frame(now) {
+        var dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+        step(dt); draw(now); syncText(false);
+        if (running) raf = requestAnimationFrame(frame);
+      }
+      function start() { if (running || reduce) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+      function stop() { running = false; cancelAnimationFrame(raf); }
+
+      function toggle(n) {
+        fail[n] = !fail[n]; buttons[n].setAttribute("aria-pressed", String(fail[n]));
+        if (reduce) { for (var s = 0; s < 200; s++) step(0.05); draw(performance.now()); syncText(false); }
+        else syncText(false);
+      }
+
+      for (i = 0; i < N; i++) {
+        (function (n) {
+          var bt = el("button"); bt.type = "button"; bt.setAttribute("aria-pressed", "false");
+          bt.addEventListener("click", function () { toggle(n); });
+          blocksEl.appendChild(bt); buttons.push(bt);
+        })(i);
+      }
+      if (window.ResizeObserver) new ResizeObserver(layout).observe(host); else window.addEventListener("resize", layout);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); else stop(); }).observe(host);
+      else start();
+      document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+
+      return {
+        lang: function () {
+          buttons.forEach(function (bt, n) { bt.setAttribute("aria-label", T("b_block").replace("{n}", String(n + 1))); });
+          advSig = null; syncText(true); layout();
+        },
+        reset: function () { fail = fail.map(function () { return false; }); }
+      };
+    }
+    var board = initBoard();
+
     var themeBtn = $("themeBtn");
     function applyLang() {
       root.lang = lang;
@@ -778,6 +1008,7 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
       $("eduBody").textContent = ""; timeline($("eduBody"), EDU);
       $("progBody").textContent = ""; timeline($("progBody"), PROG);
       rProjects(); rPubs(); rAwards(); rSkills(); rContact();
+      board.lang();
       watch(document);
       startTyping();
       if (counted) document.querySelectorAll(".stat-n").forEach(function (n) { n.textContent = n.getAttribute("data-v"); });
