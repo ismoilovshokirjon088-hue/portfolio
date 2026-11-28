@@ -9,7 +9,7 @@
   "ui": {
     "uz": {
       "role": "PhD tadqiqotchi va assistent-o'qituvchi, Toshkent davlat transport universiteti",
-      "sub": "Simsiz tarmoqlar uchun AI va mashinaviy o'qitish, temir yo'l aloqasiga (LTE-R, FRMCS) tatbiq etilgan. Toshkent, O'zbekiston.",
+      "sub": "Simsiz tarmoqlar uchun AI va mashinaviy o'qitish, temir yo'l signalizatsiyasi va aloqasiga (LTE-R, FRMCS) tatbiq etilgan. Toshkent, O'zbekiston.",
       "st_pub": "Maqolalar",
       "st_prog": "Xalqaro dasturlar",
       "st_lang": "Tillar",
@@ -54,8 +54,8 @@
       "tz_contact": "Email va LinkedIn",
       "ab_s1": "Sun'iy intellekt va mashinaviy o'qitish",
       "ab_p1": "Tadqiqotim simsiz aloqa uchun sun'iy intellekt va mashinaviy o'qitishga bag'ishlangan: 5G/6G va temir yo'l tarmoqlarida mobillikni boshqarish, handover optimizatsiyasi va radio tarmoqni rejalashtirish. 2025 yil dekabrdan 2026 yil iyungacha Najot Ta'limning AI bo'limida stajyor bo'lganman va Prompt Engineering kursida o'qiganman. Katta til modellaridan foydalanadigan ilovalar hamda Python va TypeScript'da simulyatorlar yarataman.",
-      "ab_s2": "Temir yo'l aloqasi",
-      "ab_p2": "Temir yo'l — bu ishlarimni qo'llaydigan soha. Toshkent davlat transport universitetida assistent-o'qituvchi va PhD tadqiqotchiman. Magistrlik darajamni temir yo'l transportida avtomatika va telemexanika bo'yicha olganman. Doktorlik ishim yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa va multimedia xizmatlarini takomillashtirishga bag'ishlangan (LTE-R, FRMCS).",
+      "ab_s2": "Temir yo'l signalizatsiyasi va aloqasi",
+      "ab_p2": "Men temir yo'l signalizatsiyasi mutaxassisiman: magistrlik darajamni shu yo'nalishda (avtomatika va telemexanika, temir yo'l transporti) olganman. Toshkent davlat transport universitetida assistent-o'qituvchi va PhD tadqiqotchiman. Doktorlik ishim yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa va multimedia xizmatlarini takomillashtirishga bag'ishlangan (LTE-R, FRMCS).",
       "ab_s3": "Xalqaro tajriba",
       "ab_p3": "Aspire Leaders, OMLAS va Kectil kabi xalqaro dasturlarda qatnashganman, AQSh, Hindiston va Yaponiya tashkilotlari bilan masofadan ishlaganman.",
       "sk_h1": "Tillar",
@@ -72,6 +72,7 @@
       "pre": "Va men",
       "typed": [
         "AI/ML tadqiqotchisiman",
+        "temir yo'l signalizatsiyasi mutaxassisiman",
         "PhD tadqiqotchiman",
         "assistent-o'qituvchiman",
         "AI vositalari yaratuvchisiman"
@@ -104,11 +105,13 @@
       "b_s2": "Samarqand",
       "pj_s_code": "Ochiq kod",
       "pj_s_app": "Ilova havolasi",
-      "pj_s_priv": "Yopiq"
+      "pj_s_priv": "Yopiq",
+      "b_ho": "Handover",
+      "b_kmh": "km/soat"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
-      "sub": "ИИ и машинное обучение для беспроводных сетей, применённые к железнодорожной связи (LTE-R, FRMCS). Ташкент, Узбекистан.",
+      "sub": "ИИ и машинное обучение для беспроводных сетей, применённые к железнодорожной сигнализации и связи (LTE-R, FRMCS). Ташкент, Узбекистан.",
       "st_pub": "Публикации",
       "st_prog": "Международные программы",
       "st_lang": "Языков",
@@ -153,8 +156,8 @@
       "tz_contact": "Email и LinkedIn",
       "ab_s1": "Искусственный интеллект и машинное обучение",
       "ab_p1": "Моё исследование — искусственный интеллект и машинное обучение для беспроводной связи: управление мобильностью, оптимизация хэндовера и планирование радиосетей для 5G/6G и железнодорожных сетей. С декабря 2025 по июнь 2026 года был стажёром в отделе AI в Najot Ta'lim и учился на курсе Prompt Engineering. Создаю приложения на основе больших языковых моделей и симуляторы на Python и TypeScript.",
-      "ab_s2": "Железнодорожная связь",
-      "ab_p2": "Железная дорога — область, где я применяю эти работы. Я ассистент и PhD-исследователь Ташкентского государственного транспортного университета. Степень магистра получил по автоматике и телемеханике на железнодорожном транспорте. Докторская работа посвящена совершенствованию специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (LTE-R, FRMCS).",
+      "ab_s2": "Железнодорожная сигнализация и связь",
+      "ab_p2": "Я специалист по железнодорожной сигнализации: степень магистра получил по этому направлению (автоматика и телемеханика на железнодорожном транспорте). Я ассистент и PhD-исследователь Ташкентского государственного транспортного университета. Докторская работа посвящена совершенствованию специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (LTE-R, FRMCS).",
       "ab_s3": "Международный опыт",
       "ab_p3": "Участвовал в международных программах Aspire Leaders, OMLAS и Kectil, удалённо работал с организациями из США, Индии и Японии.",
       "sk_h1": "Языки",
@@ -171,6 +174,7 @@
       "pre": "Я —",
       "typed": [
         "исследователь AI/ML",
+        "специалист по железнодорожной сигнализации",
         "PhD-исследователь",
         "ассистент-преподаватель",
         "разработчик AI-инструментов"
@@ -203,11 +207,13 @@
       "b_s2": "Самарканд",
       "pj_s_code": "Открытый код",
       "pj_s_app": "Ссылка на приложение",
-      "pj_s_priv": "Закрытый"
+      "pj_s_priv": "Закрытый",
+      "b_ho": "Хэндоверы",
+      "b_kmh": "км/ч"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
-      "sub": "AI and machine learning for wireless networks, applied to railway communication (LTE-R, FRMCS). Tashkent, Uzbekistan.",
+      "sub": "AI and machine learning for wireless networks, applied to railway signalling and communication (LTE-R, FRMCS). Tashkent, Uzbekistan.",
       "st_pub": "Publications",
       "st_prog": "International programs",
       "st_lang": "Languages",
@@ -252,8 +258,8 @@
       "tz_contact": "Email and LinkedIn",
       "ab_s1": "AI and machine learning",
       "ab_p1": "My research is AI and machine learning for wireless communications: mobility management, handover optimization and radio network planning for 5G/6G and railway networks. From December 2025 to June 2026 I was an intern in the AI department at Najot Ta'lim, where I studied Prompt Engineering. I build apps that use large language models, and simulators in Python and TypeScript.",
-      "ab_s2": "Railway communications",
-      "ab_p2": "Railways are where I apply this work. I am an assistant lecturer and PhD researcher at Tashkent State Transport University. My master's degree is in automation and telemechanics in railway transportation. My doctoral work focuses on improving special technological mobile communication systems and multimedia services on high-speed trains (LTE-R, FRMCS).",
+      "ab_s2": "Railway signalling and communications",
+      "ab_p2": "I am a railway signalling specialist: my master's degree is in this field (automation and telemechanics in railway transportation). I am an assistant lecturer and PhD researcher at Tashkent State Transport University. My doctoral work focuses on improving special technological mobile communication systems and multimedia services on high-speed trains (LTE-R, FRMCS).",
       "ab_s3": "International experience",
       "ab_p3": "I have taken part in international programs such as Aspire Leaders, OMLAS and Kectil, and worked remotely with organizations in the United States, India and Japan.",
       "sk_h1": "Languages",
@@ -270,6 +276,7 @@
       "pre": "And I'm",
       "typed": [
         "an AI/ML researcher",
+        "a railway signalling specialist",
         "a PhD researcher",
         "an assistant lecturer",
         "a builder of AI tools"
@@ -302,7 +309,9 @@
       "b_s2": "Samarkand",
       "pj_s_code": "Open code",
       "pj_s_app": "App link",
-      "pj_s_priv": "Private"
+      "pj_s_priv": "Private",
+      "b_ho": "Handovers",
+      "b_kmh": "km/h"
     }
   },
   "edu": [
@@ -329,9 +338,9 @@
       "f": "09.2023",
       "to": "07.2025",
       "t": {
-        "uz": "Magistratura: temir yo'l transportida avtomatika va telemexanika",
-        "ru": "Магистратура: автоматика и телемеханика на железнодорожном транспорте",
-        "en": "Master's degree: Automation and Telemechanics in Railway Transportation"
+        "uz": "Magistratura: temir yo'l signalizatsiyasi (avtomatika va telemexanika, temir yo'l transporti)",
+        "ru": "Магистратура: железнодорожная сигнализация (автоматика и телемеханика на железнодорожном транспорте)",
+        "en": "Master's degree: Railway signalling (Automation and Telemechanics in Railway Transportation)"
       },
       "o": {
         "uz": "Toshkent davlat transport universiteti",

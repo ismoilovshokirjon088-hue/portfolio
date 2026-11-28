@@ -223,7 +223,7 @@ html:not(.js) .board { display: none; }
 .b-title { font: 600 0.95rem/1.2 var(--font-d); }
 .b-chip { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 11px/1 var(--font-m); color: var(--muted); }
 .b-hint { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
-.b-track { position: relative; height: 172px; }
+.b-track { position: relative; height: 196px; }
 .b-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .b-blocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-inline: 28px; }
 .b-blocks button { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
@@ -289,7 +289,7 @@ html:not(.js) .board { display: none; }
   .prow { grid-template-columns: minmax(0, 1fr); padding: 26px 4px; }
   .p-act { justify-self: start; text-align: left; }
   .b-hint { margin-left: 0; width: 100%; }
-  .b-track { height: 136px; }
+  .b-track { height: 168px; }
   .b-blocks { margin-inline: 16px; }
   .b-foot { grid-template-columns: minmax(0, 1fr); }
 }
@@ -365,7 +365,7 @@ html:not(.js) .board { display: none; }
       </div>
       <div class="b-track" id="bTrack"><canvas id="trk" aria-hidden="true"></canvas><div class="b-blocks" id="bBlocks"></div></div>
       <div class="b-foot">
-        <dl class="b-kpi"><div><dt data-i18n="b_held"></dt><dd id="kHeld">0</dd></div><div><dt data-i18n="b_delay"></dt><dd id="kDelay">0:00</dd></div></dl>
+        <dl class="b-kpi"><div><dt data-i18n="b_held"></dt><dd id="kHeld">0</dd></div><div><dt data-i18n="b_delay"></dt><dd id="kDelay">0:00</dd></div><div><dt data-i18n="b_ho"></dt><dd id="kHo">0</dd></div></dl>
         <div class="b-adv-wrap"><span class="b-ai" data-i18n="b_ai"></span><p class="b-adv" id="bAdv" role="status"></p></div>
         <div class="b-net"><canvas id="net" aria-hidden="true"></canvas></div>
       </div>
@@ -776,7 +776,7 @@ html:not(.js) .board { display: none; }
     var linksEl = $("links");
     NAV.forEach(function (n) { var a = el("a"); a.href = "#" + n[0]; a.setAttribute("data-s", n[0]); linksEl.appendChild(a); n.push(a); });
 
-    var BAND = ["Machine learning", "AI for wireless", "LLM apps", "Prompt engineering", "Digital twins", "Anomaly detection",
+    var BAND = ["Machine learning", "Railway signalling", "AI for wireless", "LLM apps", "Prompt engineering", "Digital twins", "Anomaly detection",
                 "LTE-R", "FRMCS", "5G / 6G", "Handover optimization", "Discrete-event simulation", "Python", "TypeScript"];
     var band = $("band");
     for (var rep = 0; rep < 2; rep++) { var sp = el("span", null); sp.textContent = ""; BAND.forEach(function (w) { var s = el("span"); s.textContent = w; sp.appendChild(s); }); band.appendChild(sp); }
@@ -803,17 +803,19 @@ html:not(.js) .board { display: none; }
 
     /* ---------- Signalling board: automatic block signalling with a small advisor ---------- */
     function initBoard() {
-      var cv = $("trk"), nv = $("net"), host = $("bTrack"), blocksEl = $("bBlocks"), advEl = $("bAdv"), kHeld = $("kHeld"), kDelay = $("kDelay");
+      var cv = $("trk"), nv = $("net"), host = $("bTrack"), blocksEl = $("bBlocks"), advEl = $("bAdv"), kHeld = $("kHeld"), kDelay = $("kDelay"), kHo = $("kHo");
       var ctx = cv.getContext("2d"), nctx = nv.getContext("2d");
       var N = 10, VMAX = 0.5, ACC = 0.45, DEC = 0.7, LEN = 0.55;
       var GO = "61,220,151", CAU = "255,194,90", STOP = "255,92,92", SIG = "56,210,255";
       var fail = [], occ = [], buttons = [], i;
       for (i = 0; i < N; i++) { fail.push(false); occ.push(false); }
-      var trains = [{ p: 1.3, v: VMAX, a: 2 }, { p: 4.6, v: VMAX, a: 2 }, { p: 7.9, v: VMAX, a: 2 }];
+      var KMH = 350, BS = [1.5, 3.5, 6.5, 8.5], bsFlash = [0, 0, 0, 0], hoCount = 0, shownHo = -1;
+      var trains = [{ p: 1.3, v: VMAX, a: 2, bs: -1 }, { p: 4.6, v: VMAX, a: 2, bs: -1 }, { p: 7.9, v: VMAX, a: 2, bs: -1 }];
       var W = 0, H = 0, NW = 0, NH = 0, dpr = 1, padX = 28, running = false, raf = 0, last = 0;
       var delay = 0, held = 0, avgV = VMAX, shownHeld = -1, shownDelay = "", advSig = null, hold = 0.1;
 
       function mod(a) { return ((a % N) + N) % N; }
+      function cd(a, b) { var d = Math.abs(a - b); return Math.min(d, N - d); }
       function busy() {
         var k, b = [];
         for (k = 0; k < N; k++) occ[k] = false;
@@ -833,10 +835,16 @@ html:not(.js) .board { display: none; }
           else if (a === 1) target = VMAX * 0.55;
           if (t.v < target) t.v = Math.min(target, t.v + ACC * dt); else t.v = Math.max(target, t.v - DEC * 1.6 * dt);
           t.p = mod(t.p + t.v * dt); t.a = a;
+          // serving base station: switch only when another one is clearly closer (hysteresis)
+          var best = 0, bk;
+          for (bk = 1; bk < BS.length; bk++) if (cd(t.p, BS[bk]) < cd(t.p, BS[best])) best = bk;
+          if (t.bs < 0) t.bs = best;
+          else if (best !== t.bs && cd(t.p, BS[best]) + 0.2 < cd(t.p, BS[t.bs])) { t.bs = best; hoCount++; bsFlash[best] = 1; }
           if (a === 0 && t.v < 0.04) h++;
           sum += t.v;
         });
         held = h; avgV = sum / trains.length;
+        for (var f = 0; f < bsFlash.length; f++) bsFlash[f] = Math.max(0, bsFlash[f] - dt * 1.1);
         if (fail.some(Boolean)) delay += dt * h; else delay = Math.max(0, delay - dt * 4);
       }
 
@@ -847,13 +855,37 @@ html:not(.js) .board { display: none; }
         if (on) { ctx.shadowColor = "rgb(" + rgb + ")"; ctx.shadowBlur = 12; }
         ctx.fill(); ctx.shadowBlur = 0;
       }
+      function zig(x0, y0, x1, y1, amp) {
+        var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy) || 1, n = Math.max(4, Math.round(len / 9)), nx = -dy / len, ny = dx / len;
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        for (var j = 1; j < n; j++) { var f = j / n, s = (j % 2 ? 1 : -1) * amp; ctx.lineTo(x0 + dx * f + nx * s, y0 + dy * f + ny * s); }
+        ctx.lineTo(x1, y1); ctx.stroke();
+      }
+      function tower(x, top, base, idx, now) {
+        var ph = (now / 1000 * 0.6 + idx * 0.27) % 1, fl = bsFlash[idx];
+        ctx.strokeStyle = "rgba(170,205,245,0.8)"; ctx.lineWidth = 1.2; ctx.beginPath();
+        ctx.moveTo(x - 7, base); ctx.lineTo(x - 1.6, top + 9); ctx.moveTo(x + 7, base); ctx.lineTo(x + 1.6, top + 9);
+        for (var l = 0; l < 4; l++) {
+          var f0 = l / 4, f1 = (l + 1) / 4, ya = base + (top + 9 - base) * f0, yb = base + (top + 9 - base) * f1;
+          var wa = 7 - 5.4 * f0, wb = 7 - 5.4 * f1;
+          ctx.moveTo(x - wa, ya); ctx.lineTo(x + wb, yb); ctx.moveTo(x + wa, ya); ctx.lineTo(x - wb, yb);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(" + SIG + "," + ((1 - ph) * 0.4).toFixed(3) + ")"; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(x, top + 4, 7 + ph * 17, 0, 6.283); ctx.stroke();
+        if (fl > 0) { ctx.strokeStyle = "rgba(" + CAU + "," + fl.toFixed(3) + ")"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, top + 4, 8 + (1 - fl) * 22, 0, 6.283); ctx.stroke(); }
+        ctx.fillStyle = "rgb(" + SIG + ")"; ctx.shadowColor = "rgba(" + SIG + ",0.9)"; ctx.shadowBlur = 8;
+        ctx.fillRect(x - 5, top, 10, 8); ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(147,173,203,0.95)"; ctx.font = "600 9.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center";
+        ctx.fillText("BS", x, top - 4);
+      }
       function seg(a, c, ty, hh) {
         var x0 = xOf(a), x1 = xOf(c);
         ctx.fillStyle = "#38D2FF"; ctx.fillRect(x0, ty - hh / 2, Math.max(2, x1 - x0), hh);
       }
 
       function draw(now) {
-        var k, b = busy(), sc = W > 760 ? 1.25 : 1, ty = Math.round(H * 0.58), pulse = 0.55 + 0.45 * Math.sin(now / 380);
+        var k, b = busy(), sc = W > 760 ? 1.25 : 1, ty = Math.round(H * 0.62), pulse = 0.55 + 0.45 * Math.sin(now / 380);
         ctx.clearRect(0, 0, W, H);
         ctx.font = "500 10.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center";
         // track circuits: white when free, red when occupied or broken
@@ -867,14 +899,31 @@ html:not(.js) .board { display: none; }
           ctx.shadowBlur = 0; ctx.setLineDash([]);
           if (bad) {
             ctx.strokeStyle = "rgba(" + STOP + ",0.95)"; ctx.lineWidth = 2.2;
-            ctx.beginPath(); ctx.moveTo(xc - 5, ty - 19); ctx.lineTo(xc + 5, ty - 9); ctx.moveTo(xc + 5, ty - 19); ctx.lineTo(xc - 5, ty - 9); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(xc - 6, ty - 7); ctx.lineTo(xc + 6, ty + 7); ctx.moveTo(xc + 6, ty - 7); ctx.lineTo(xc - 6, ty + 7); ctx.stroke();
           }
           ctx.fillStyle = bad ? "rgba(" + STOP + ",0.95)" : "rgba(147,173,203,0.8)";
-          ctx.fillText(String(k + 1), xc, ty + 28);
+          ctx.fillText(String(k + 1), xc, ty + 36);
         }
         // insulated joints
         ctx.strokeStyle = "rgba(147,173,203,0.45)"; ctx.lineWidth = 1;
         for (k = 0; k <= N; k++) { ctx.beginPath(); ctx.moveTo(xOf(k), ty - 9); ctx.lineTo(xOf(k), ty + 9); ctx.stroke(); }
+        // base stations along the line; each train talks to its serving station in both directions
+        var top = 16;
+        BS.forEach(function (bx, bi) { tower(xOf(bx), top, ty - 9, bi, now); });
+        ctx.lineCap = "round";
+        trains.forEach(function (t, ti) {
+          var cx = xOf(mod(t.p - LEN * 0.5)), roof = ty - 6 * sc, bxp = xOf(BS[t.bs < 0 ? 0 : t.bs]);
+          // wrap: when the train is past the end of the drawing, skip the link
+          if (Math.abs(cx - bxp) > (W - 2 * padX) * 0.5) return;
+          var off = -(now / 1000) * 80;
+          [[true, SIG, bxp - 4, top + 4, cx - 4, roof], [false, CAU, cx + 4, roof, bxp + 4, top + 4]].forEach(function (L, li) {
+            ctx.strokeStyle = "rgba(" + L[1] + ",0.16)"; ctx.lineWidth = 1; ctx.setLineDash([]);
+            zig(L[2], L[3], L[4], L[5], 4.5);
+            ctx.strokeStyle = "rgba(" + L[1] + ",0.95)"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 9]); ctx.lineDashOffset = off + li * 6;
+            zig(L[2], L[3], L[4], L[5], 4.5);
+          });
+          ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        });
         // signals
         for (k = 0; k < N; k++) {
           var sx = xOf(k), a = aspect(b, k);
@@ -896,6 +945,9 @@ html:not(.js) .board { display: none; }
           for (var w = 1; w < 4; w++) { var wx = xOf(mod(t.p - LEN * w / 4)); ctx.fillRect(wx - 2, ty - 2.5, 4, 3); }
           ctx.fillStyle = "rgb(" + CAU + ")"; ctx.shadowColor = "rgba(" + CAU + ",0.95)"; ctx.shadowBlur = 10;
           ctx.beginPath(); ctx.arc(hx, ty, 3, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.font = "600 9.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"; ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(" + CAU + ",0.95)";
+          ctx.fillText(Math.round(t.v / VMAX * KMH) + (W < 560 ? "" : " " + T("b_kmh")), xOf(mod(t.p - LEN * 0.5)), ty + 20);
         });
         // stations at both ends of the corridor
         ctx.font = "500 11.5px Onest, 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "rgba(147,173,203,0.95)";
@@ -941,11 +993,12 @@ html:not(.js) .board { display: none; }
         var list = [], k;
         for (k = 0; k < N; k++) if (fail[k]) list.push(k + 1);
         var key = list.join(",") + "|" + held;
-        if (force || key !== advSig) {
+        if (force || key !== advSig || !advEl.textContent) {
           advSig = key;
           advEl.textContent = !list.length ? T("b_ok")
             : (held ? T("b_f1") : T("b_f0")).replace("{b}", list.join(", ")).replace("{n}", String(held));
         }
+        if (hoCount !== shownHo) { shownHo = hoCount; kHo.textContent = String(hoCount); }
         if (held !== shownHeld) { shownHeld = held; kHeld.textContent = String(held); }
         var d = fmt(delay); if (d !== shownDelay) { shownDelay = d; kDelay.textContent = d; }
       }
