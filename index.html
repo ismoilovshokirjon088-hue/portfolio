@@ -221,7 +221,6 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 html:not(.js) .board { display: none; }
 .b-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .b-title { font: 600 0.95rem/1.2 var(--font-d); }
-.b-chip { padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font: 500 11px/1 var(--font-m); color: var(--muted); }
 .b-hint { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
 .b-track { position: relative; height: 176px; }
 .b-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -360,7 +359,6 @@ html:not(.js) .board { display: none; }
     <section class="board" aria-labelledby="bTitle">
       <div class="b-head">
         <h2 class="b-title" id="bTitle" data-i18n="b_title"></h2>
-        <span class="b-chip" data-i18n="b_demo"></span>
         <p class="b-hint" data-i18n="b_hint"></p>
       </div>
       <div class="b-track" id="bTrack"><canvas id="trk" aria-hidden="true"></canvas><div class="b-blocks" id="bBlocks"></div></div>
