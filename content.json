@@ -1,0 +1,718 @@
+{
+  "contact": {
+    "email": "ismoilovshokirjon088@gmail.com",
+    "phone": "+998939443133",
+    "phoneDisplay": "+998 93 944 31 33",
+    "telegram": "https://t.me/Shokirjon16",
+    "linkedin": "https://www.linkedin.com/in/shokirjon-ismoilov-177625224"
+  },
+  "ui": {
+    "uz": {
+      "role": "PhD tadqiqotchi va assistent-o'qituvchi, Toshkent davlat transport universiteti",
+      "sub": "Simsiz aloqa uchun AI/ML, temir yo'l signalizatsiyasi va LTE-R. Toshkent, O'zbekiston.",
+      "st_pub": "Maqolalar",
+      "st_prog": "Xalqaro dasturlar",
+      "st_lang": "Tillar",
+      "st_cert": "Sertifikat va mukofotlar",
+      "f_all": "Hammasi",
+      "f_acad": "Akademik",
+      "f_ind": "Sanoat va AI",
+      "f_remote": "Masofaviy dasturlar",
+      "copy": "Emailni nusxalash",
+      "copied": "Nusxalandi",
+      "theme": "Mavzuni almashtirish",
+      "ct_msg": "Hamkorlik, tadqiqot yoki loyihalar bo'yicha yozing.",
+      "ct_li": "LinkedIn profilini ochish",
+      "exp_all": "Hammasini ochish",
+      "col_all": "Hammasini yopish",
+      "now": "hozir",
+      "lbl_online": "Onlayn",
+      "open": "Ochish",
+      "n_profile": "Profil",
+      "n_about": "Haqida",
+      "n_edu": "Ta'lim",
+      "n_exp": "Tajriba",
+      "n_prog": "Dasturlar",
+      "n_proj": "Loyihalar",
+      "n_pub": "Maqolalar",
+      "n_awards": "Mukofotlar",
+      "n_skills": "Ko'nikmalar",
+      "n_contact": "Aloqa",
+      "h_about": "Men haqimda",
+      "h_exp": "Ish tajribasi",
+      "h_prog": "Dasturlar va a'zolik",
+      "h_awards": "Mukofotlar va sertifikatlar",
+      "h_skills": "Tillar va ko'nikmalar",
+      "tz_about": "Tadqiqot yo'nalishlari, sun'iy intellekt va xalqaro tajriba",
+      "tz_edu": "PhD, magistratura, bakalavriat va kurslar",
+      "tz_exp": "Universitet, Najot Ta'lim va xalqaro stajirovkalar",
+      "tz_prog": "Aspire Leaders, OMLAS, Kectil",
+      "tz_proj": "AI health scanner va plagiat tekshiruvchi",
+      "tz_pub": "2024 yildagi uchta maqola",
+      "tz_awards": "Stipendiya va sertifikatlar",
+      "tz_skills": "Besh til va dasturlar",
+      "tz_contact": "Email va LinkedIn",
+      "ab_s1": "Temir yo'l va aloqa",
+      "ab_p1": "Toshkent davlat transport universitetida assistent-o'qituvchi va PhD tadqiqotchiman. Tadqiqot yo'nalishlarim: simsiz aloqa uchun AI/ML, temir yo'lda LTE-R va FRMCS, 5G/6G, mobillikni boshqarish, radio tarmoqni rejalashtirish va handover optimizatsiyasi. Magistrlik darajamni temir yo'l transportida avtomatika va telemexanika bo'yicha olganman. Doktorlik ishim yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa va multimedia xizmatlarini takomillashtirishga bag'ishlangan (LTE-R).",
+      "ab_s2": "Sun'iy intellekt",
+      "ab_p2": "Sun'iy intellekt bilan ham ishlayman: 2025 yil dekabrdan 2026 yil iyungacha Najot Ta'limning AI bo'limida stajyor bo'lganman, u yerda Prompt Engineering kursida o'qiganman. O'z AI loyihalarimni davom ettiraman.",
+      "ab_s3": "Xalqaro tajriba",
+      "ab_p3": "Aspire Leaders, OMLAS va Kectil kabi xalqaro dasturlarda qatnashganman, AQSh, Hindiston va Yaponiya tashkilotlari bilan masofadan ishlaganman.",
+      "sk_h1": "Tillar",
+      "sk_mother": "Ona tili: o'zbek",
+      "th_l": "Tinglab tushunish",
+      "th_r": "O'qish",
+      "th_sp": "Og'zaki nutq",
+      "th_si": "Suhbat",
+      "th_w": "Yozish",
+      "sk_h2": "Dasturlar va ko'nikmalar",
+      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Transport marshrutlarini tayyorlash va dispetcherlik dasturiy tizimlarini boshqarish.",
+      "ct_loc": "Toshkent, O'zbekiston",
+      "greet": "Salom, men",
+      "pre": "Va men",
+      "typed": [
+        "PhD tadqiqotchiman",
+        "assistent-o'qituvchiman",
+        "signalizatsiya mutaxassisiman",
+        "AI/ML tadqiqotchisiman"
+      ],
+      "cta_contact": "Bog'lanish",
+      "cta_exp": "Tajribani ko'rish",
+      "ct_tg": "Telegramda yozish",
+      "ct_copy_phone": "Raqamni nusxalash",
+      "copy_email": "Emailni nusxalash",
+      "copy_phone": "Raqamni nusxalash",
+      "toast_email": "Email nusxalandi",
+      "toast_phone": "Raqam nusxalandi",
+      "toast_fail": "Nusxalab bo'lmadi. Matnni belgilab, qo'lda nusxalang."
+    },
+    "ru": {
+      "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
+      "sub": "AI/ML для беспроводной связи, железнодорожная сигнализация и LTE-R. Ташкент, Узбекистан.",
+      "st_pub": "Публикации",
+      "st_prog": "Международные программы",
+      "st_lang": "Языков",
+      "st_cert": "Сертификаты и награды",
+      "f_all": "Все",
+      "f_acad": "Академическая",
+      "f_ind": "Индустрия и AI",
+      "f_remote": "Удалённые программы",
+      "copy": "Скопировать email",
+      "copied": "Скопировано",
+      "theme": "Сменить тему",
+      "ct_msg": "Пишите по вопросам сотрудничества, исследований и проектов.",
+      "ct_li": "Открыть профиль LinkedIn",
+      "exp_all": "Развернуть всё",
+      "col_all": "Свернуть всё",
+      "now": "н. в.",
+      "lbl_online": "Онлайн",
+      "open": "Открыть",
+      "n_profile": "Профиль",
+      "n_about": "Обо мне",
+      "n_edu": "Образование",
+      "n_exp": "Опыт",
+      "n_prog": "Программы",
+      "n_proj": "Проекты",
+      "n_pub": "Статьи",
+      "n_awards": "Награды",
+      "n_skills": "Навыки",
+      "n_contact": "Контакты",
+      "h_about": "Обо мне",
+      "h_exp": "Опыт работы",
+      "h_prog": "Программы и членство",
+      "h_awards": "Награды и сертификаты",
+      "h_skills": "Языки и навыки",
+      "tz_about": "Направления исследований, ИИ и международный опыт",
+      "tz_edu": "PhD, магистратура, бакалавриат и курсы",
+      "tz_exp": "Университет, Najot Ta'lim и международные стажировки",
+      "tz_prog": "Aspire Leaders, OMLAS, Kectil",
+      "tz_proj": "AI health scanner и проверка на плагиат",
+      "tz_pub": "Три статьи 2024 года",
+      "tz_awards": "Стипендия и сертификаты",
+      "tz_skills": "Пять языков и программы",
+      "tz_contact": "Email и LinkedIn",
+      "ab_s1": "Железная дорога и связь",
+      "ab_p1": "Я ассистент и PhD-исследователь Ташкентского государственного транспортного университета. Направления исследований: AI/ML для беспроводной связи, LTE-R и FRMCS на железной дороге, 5G/6G, управление мобильностью, планирование радиосети и оптимизация хэндовера. Степень магистра получил по автоматике и телемеханике на железнодорожном транспорте. Докторская работа посвящена совершенствованию специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (LTE-R).",
+      "ab_s2": "Искусственный интеллект",
+      "ab_p2": "Работаю и с искусственным интеллектом: с декабря 2025 по июнь 2026 года был стажёром в отделе AI в Najot Ta'lim, где учился на курсе Prompt Engineering. Продолжаю развивать собственные AI-проекты.",
+      "ab_s3": "Международный опыт",
+      "ab_p3": "Участвовал в международных программах Aspire Leaders, OMLAS и Kectil, удалённо работал с организациями из США, Индии и Японии.",
+      "sk_h1": "Языки",
+      "sk_mother": "Родной язык: узбекский",
+      "th_l": "Аудирование",
+      "th_r": "Чтение",
+      "th_sp": "Устная речь",
+      "th_si": "Диалог",
+      "th_w": "Письмо",
+      "sk_h2": "Программы и навыки",
+      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Подготовка транспортных маршрутов и управление диспетчерскими программными системами.",
+      "ct_loc": "Ташкент, Узбекистан",
+      "greet": "Привет, я",
+      "pre": "Я —",
+      "typed": [
+        "PhD-исследователь",
+        "ассистент-преподаватель",
+        "специалист по сигнализации",
+        "исследователь AI/ML"
+      ],
+      "cta_contact": "Связаться",
+      "cta_exp": "Смотреть опыт",
+      "ct_tg": "Написать в Telegram",
+      "ct_copy_phone": "Скопировать номер",
+      "copy_email": "Скопировать email",
+      "copy_phone": "Скопировать номер",
+      "toast_email": "Email скопирован",
+      "toast_phone": "Номер скопирован",
+      "toast_fail": "Не удалось скопировать. Выделите текст и скопируйте вручную."
+    },
+    "en": {
+      "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
+      "sub": "AI/ML for wireless communications, railway signalling and LTE-R. Tashkent, Uzbekistan.",
+      "st_pub": "Publications",
+      "st_prog": "International programs",
+      "st_lang": "Languages",
+      "st_cert": "Honours and certificates",
+      "f_all": "All",
+      "f_acad": "Academic",
+      "f_ind": "Industry and AI",
+      "f_remote": "Remote programs",
+      "copy": "Copy email",
+      "copied": "Copied",
+      "theme": "Switch theme",
+      "ct_msg": "Write to me about collaboration, research or projects.",
+      "ct_li": "Open LinkedIn profile",
+      "exp_all": "Expand all",
+      "col_all": "Collapse all",
+      "now": "now",
+      "lbl_online": "Online",
+      "open": "Open",
+      "n_profile": "Profile",
+      "n_about": "About",
+      "n_edu": "Education",
+      "n_exp": "Experience",
+      "n_prog": "Programs",
+      "n_proj": "Projects",
+      "n_pub": "Publications",
+      "n_awards": "Awards",
+      "n_skills": "Skills",
+      "n_contact": "Contact",
+      "h_about": "About me",
+      "h_exp": "Work experience",
+      "h_prog": "Programs and memberships",
+      "h_awards": "Honours and certificates",
+      "h_skills": "Languages and skills",
+      "tz_about": "Research focus, AI and international experience",
+      "tz_edu": "PhD, master's, bachelor's and courses",
+      "tz_exp": "University, Najot Ta'lim and international internships",
+      "tz_prog": "Aspire Leaders, OMLAS, Kectil",
+      "tz_proj": "AI health scanner and plagiarism checker",
+      "tz_pub": "Three articles from 2024",
+      "tz_awards": "Scholarship and certificates",
+      "tz_skills": "Five languages and software",
+      "tz_contact": "Email and LinkedIn",
+      "ab_s1": "Railways and communications",
+      "ab_p1": "I am an assistant lecturer and PhD researcher at Tashkent State Transport University. My research areas are AI/ML for wireless communications, LTE-R and FRMCS for railways, 5G/6G, mobility management, radio network planning and handover optimization. My master's degree is in automation and telemechanics in railway transportation. My doctoral work focuses on improving special technological mobile communication systems and multimedia services on high-speed trains (LTE-R).",
+      "ab_s2": "Artificial intelligence",
+      "ab_p2": "I also work with AI: from December 2025 to June 2026 I was an intern in the AI department at Najot Ta'lim, where I studied on the Prompt Engineering course. I continue to build my own AI projects.",
+      "ab_s3": "International experience",
+      "ab_p3": "I have taken part in international programs such as Aspire Leaders, OMLAS and Kectil, and worked remotely with organizations in the United States, India and Japan.",
+      "sk_h1": "Languages",
+      "sk_mother": "Mother tongue: Uzbek",
+      "th_l": "Listening",
+      "th_r": "Reading",
+      "th_sp": "Spoken production",
+      "th_si": "Spoken interaction",
+      "th_w": "Writing",
+      "sk_h2": "Software and skills",
+      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Preparing transportation routes and managing dispatch software systems.",
+      "ct_loc": "Tashkent, Uzbekistan",
+      "greet": "Hello, I'm",
+      "pre": "And I'm",
+      "typed": [
+        "a PhD researcher",
+        "an assistant lecturer",
+        "a railway signalling specialist",
+        "an AI/ML researcher"
+      ],
+      "cta_contact": "Get in touch",
+      "cta_exp": "View experience",
+      "ct_tg": "Message on Telegram",
+      "ct_copy_phone": "Copy phone number",
+      "copy_email": "Copy email",
+      "copy_phone": "Copy phone number",
+      "toast_email": "Email copied",
+      "toast_phone": "Phone number copied",
+      "toast_fail": "Couldn't copy. Select the text and copy it manually."
+    }
+  },
+  "edu": [
+    {
+      "f": "01.2026",
+      "to": "01.2029",
+      "t": {
+        "uz": "Doktorantura (PhD): axborot-kommunikatsiya texnologiyalari",
+        "ru": "Докторантура (PhD): информационно-коммуникационные технологии",
+        "en": "Doctoral degree (PhD): Information and Communication Technologies"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      },
+      "x": {
+        "uz": "Dissertatsiya mavzusi: yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa tizimlari va multimedia xizmatlarini takomillashtirish (temir yo'l ekspluatatsiya ishonchliligi, QoS/QoE va LTE-R joriy etish jihatlariga e'tibor bilan).",
+        "ru": "Тема диссертации: совершенствование специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (с упором на эксплуатационную надёжность железных дорог, QoS/QoE и практические аспекты внедрения LTE-R).",
+        "en": "Thesis: improvement of special technological mobile communication systems and multimedia services in high-speed trains, with a focus on railway operational reliability, QoS/QoE and practical deployment considerations for LTE-R."
+      }
+    },
+    {
+      "f": "09.2023",
+      "to": "07.2025",
+      "t": {
+        "uz": "Magistratura: temir yo'l transportida avtomatika va telemexanika",
+        "ru": "Магистратура: автоматика и телемеханика на железнодорожном транспорте",
+        "en": "Master's degree: Automation and Telemechanics in Railway Transportation"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    },
+    {
+      "f": "09.2019",
+      "to": "07.2023",
+      "t": {
+        "uz": "Bakalavriat: texnologik jarayonlar va ishlab chiqarishni avtomatlashtirish va boshqarish (temir yo'l transporti)",
+        "ru": "Бакалавриат: автоматизация и управление технологическими процессами и производствами (железнодорожный транспорт)",
+        "en": "Bachelor's degree: Automation and management of technological processes and production (railway transport)"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    },
+    {
+      "f": "10.2025",
+      "to": "12.2025",
+      "t": {
+        "uz": "Prompt Engineering (offline kurs)",
+        "ru": "Prompt Engineering (очный курс)",
+        "en": "Prompt Engineering (offline course)"
+      },
+      "o": "Najot Ta'lim, Tashkent"
+    },
+    {
+      "f": "11.2024",
+      "t": "Global Perspective of Frontiers in High-Speed Rail Development",
+      "o": {
+        "uz": "ADB Institute, onlayn",
+        "ru": "ADB Institute, онлайн",
+        "en": "ADB Institute, online"
+      }
+    },
+    {
+      "lbl": "online",
+      "t": "High-Speed Rail Development: Historical Context and Impact Evaluation",
+      "o": {
+        "uz": "ADB Institute, onlayn",
+        "ru": "ADB Institute, онлайн",
+        "en": "ADB Institute, online"
+      }
+    },
+    {
+      "lbl": "online",
+      "t": "Government Analytics",
+      "o": {
+        "uz": "Jahon banki, onlayn",
+        "ru": "Всемирный банк, онлайн",
+        "en": "The World Bank, online"
+      }
+    }
+  ],
+  "exp": [
+    {
+      "c": "acad",
+      "f": "01.2026",
+      "to": "now",
+      "t": {
+        "uz": "PhD tadqiqotchi",
+        "ru": "Докторант (PhD)",
+        "en": "PhD researcher"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    },
+    {
+      "c": "ind",
+      "f": "12.2025",
+      "to": "06.2026",
+      "t": {
+        "uz": "Stajyor, AI bo'limi",
+        "ru": "Стажёр, отдел AI",
+        "en": "Intern, AI department"
+      },
+      "o": "Najot Ta'lim, Tashkent"
+    },
+    {
+      "c": "acad",
+      "f": "09.2025",
+      "to": "now",
+      "t": {
+        "uz": "Assistent-o'qituvchi",
+        "ru": "Ассистент",
+        "en": "Assistant lecturer"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti, Radioelektron qurilmalar va tizimlar kafedrasi",
+        "ru": "Ташкентский государственный транспортный университет, кафедра радиоэлектронных устройств и систем",
+        "en": "Tashkent State Transport University, Department of Radio-electronic Devices and Systems"
+      }
+    },
+    {
+      "c": "ind",
+      "f": "05.2025",
+      "to": "07.2025",
+      "t": {
+        "uz": "Yuk logistikasi dispetcheri",
+        "ru": "Диспетчер грузовой логистики",
+        "en": "Freight logistics dispatcher"
+      },
+      "o": "BLUE DIAMOND GROUP LLC, Ohio, United States"
+    },
+    {
+      "c": "remote",
+      "f": "03.2025",
+      "to": "11.2025",
+      "t": {
+        "uz": "Mamlakat vakili (masofaviy)",
+        "ru": "Представитель страны (удалённо)",
+        "en": "Country Representative (remote)"
+      },
+      "o": "One Million Leaders Asia (OMLAS) Fellowship program, Tokyo, Japan"
+    },
+    {
+      "c": "remote",
+      "f": "02.2025",
+      "to": "08.2025",
+      "t": {
+        "uz": "Masofaviy stajirovka",
+        "ru": "Стажировка (удалённо)",
+        "en": "Remote internship"
+      },
+      "o": "Nobel Learning PBC, Gaithersburg, MD, United States"
+    },
+    {
+      "c": "remote",
+      "f": "01.2025",
+      "to": "12.2025",
+      "t": {
+        "uz": "Stajyor (masofaviy)",
+        "ru": "Стажёр (удалённо)",
+        "en": "Remote intern"
+      },
+      "o": "Kectil Youth Development Program, United States"
+    },
+    {
+      "c": "ind",
+      "f": "01.2025",
+      "to": "03.2025",
+      "t": {
+        "uz": "Temir yo'l loyihalari stajyori",
+        "ru": "Стажёр по железнодорожным проектам",
+        "en": "Rail project intern"
+      },
+      "o": "\"BOSHTRANSLOYIHA\" JSC, Tashkent"
+    },
+    {
+      "c": "acad",
+      "f": "11.2024",
+      "to": "06.2025",
+      "t": {
+        "uz": "Laboratoriya mudiri",
+        "ru": "Заведующий лабораторией",
+        "en": "Head of laboratory"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    },
+    {
+      "c": "remote",
+      "f": "11.2024",
+      "to": "06.2025",
+      "t": {
+        "uz": "Guruh loyihalari koordinatori (masofaviy)",
+        "ru": "Координатор групповых проектов (удалённо)",
+        "en": "Remote Group Project Coordinator"
+      },
+      "o": "ConsultBae, Gurgaon, India"
+    },
+    {
+      "c": "ind",
+      "f": "06.2024",
+      "to": "08.2024",
+      "t": {
+        "uz": "Stajirovka (offline)",
+        "ru": "Стажировка (очно)",
+        "en": "Internship (offline)"
+      },
+      "o": "\"O'zbekiston Temir Yo'llari\" JSC, Tashkent"
+    },
+    {
+      "c": "acad",
+      "f": "09.2023",
+      "to": "01.2024",
+      "t": {
+        "uz": "Ilmiy laboratoriya texnigi",
+        "ru": "Технический сотрудник научной лаборатории",
+        "en": "Scientific laboratory technician"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    }
+  ],
+  "programs": [
+    {
+      "f": "03.2025",
+      "to": "now",
+      "t": "One Million Leaders Asia (OMLAS) Fellowship program",
+      "o": {
+        "uz": "Masofaviy a'zolik, Tokio, Yaponiya. 2025 yil mart-noyabr oylarida mamlakat vakili bo'lganman.",
+        "ru": "Удалённое участие, Токио, Япония. С марта по ноябрь 2025 года был представителем страны.",
+        "en": "Remote membership, Tokyo, Japan. Served as country representative from March to November 2025."
+      }
+    },
+    {
+      "f": "02.2025",
+      "to": "now",
+      "t": "The Kectil Program",
+      "o": {
+        "uz": "Masofaviy a'zolik. 2025 yilda Kectil Youth Development Program'da stajyor bo'lganman.",
+        "ru": "Удалённое участие. В 2025 году проходил стажировку в Kectil Youth Development Program.",
+        "en": "Remote membership. Interned with the Kectil Youth Development Program in 2025."
+      }
+    },
+    {
+      "f": "08.2024",
+      "to": "12.2024",
+      "t": "Aspire Leaders Program",
+      "u": "https://www.aspireleaders.org/program/aspire-leaders/",
+      "link": "title",
+      "o": {
+        "uz": "Aspire Institute: shaxsiy va kasbiy rivojlanish hamda yetakchilik dasturi (onlayn). 2024 yilgi Aspire Leaders Program sertifikati va Aspire Horizons kursining 3-moduli yakunlangan.",
+        "ru": "Aspire Institute: программа личностного и профессионального развития и лидерства (онлайн). Сертификат Aspire Leaders Program 2024 и завершённый модуль 3 курса Aspire Horizons.",
+        "en": "Aspire Institute: personal and professional development and leadership program (online). Certificate for the 2024 Aspire Leaders Program and completed Module 3 of the Aspire Horizons course."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "f": "11.2025",
+      "to": "now",
+      "t": "Multilingual Plagiarism Checker",
+      "o": {
+        "uz": "Ko'p tilli plagiat tekshiruvchi. Ish davom etmoqda.",
+        "ru": "Проверка текстов на плагиат на нескольких языках. Работа продолжается.",
+        "en": "A plagiarism checker for several languages. Work in progress."
+      },
+      "u": "https://ai.studio/apps/drive/1avKrQmzrWRxsK0QREhKMPfPzj6bPcDjo?fullscreenApplet=true"
+    },
+    {
+      "f": "10.2025",
+      "to": "now",
+      "t": "AI health scanner",
+      "o": {
+        "uz": "AI asosidagi sog'liq skaneri ilovasi. Ish davom etmoqda.",
+        "ru": "Приложение AI health scanner. Работа продолжается.",
+        "en": "An AI health scanner app. Work in progress."
+      },
+      "u": "https://ai.studio/apps/drive/1p-PAYUQ8vV6SqnOhQ49ftTGTFhuoD5Ch?fullscreenApplet=true"
+    }
+  ],
+  "publications": [
+    {
+      "f": "2024",
+      "t": "Features of the operation of rail chains in rail transport and their regimes",
+      "o": "Ismoilov Sh.A., Baratov D.X. Actual Problems of Modern Science, Education and Training, pp. 39-44",
+      "u": "https://khorezmscience.uz/en/site/arxivview?id=61",
+      "link": "title"
+    },
+    {
+      "f": "2024",
+      "t": "Features of the effect of increased reverse traction currents on rail circuits and continuous automatic locomotive signaling",
+      "o": "Aripov Nazirjan, Ismoilov Shokirjon",
+      "u": "https://engineer.tstu.uz/engineer-amaldagi-son/",
+      "link": "title"
+    },
+    {
+      "f": "2024",
+      "t": "Functions of the operation of continuous automatic locomotive signaling in rail transport (ALSN)",
+      "o": "Ismoilov Shokirjon Akramjon Ugli",
+      "u": "https://engineer.tstu.uz/engineer-amaldagi-son/",
+      "link": "title"
+    }
+  ],
+  "awards": [
+    {
+      "f": "03.2026",
+      "t": "Certificate of completion",
+      "o": "Huawei ICT Academy"
+    },
+    {
+      "f": "02.2026",
+      "t": "Certificate of completion",
+      "o": "Huawei ICT Academy"
+    },
+    {
+      "f": "10.2025",
+      "t": "Certificate of participation (online)",
+      "o": "One Million Leaders Asia (OMLAS) Fellowship program"
+    },
+    {
+      "f": "10.2025",
+      "t": "Certificate of participation (online)",
+      "o": "Kectil Armenia NGO for Education and Culture"
+    },
+    {
+      "f": "03.2025",
+      "t": "The Ministry of Transport Scholarship",
+      "o": {
+        "uz": "Toshkent davlat transport universiteti",
+        "ru": "Ташкентский государственный транспортный университет",
+        "en": "Tashkent State Transport University"
+      }
+    },
+    {
+      "f": "03.2025",
+      "t": "\"Автоматика и телемеханика на железнодорожном транспорте\" (Railway signalling & interlocking), online",
+      "o": "Омский государственный университет путей сообщения"
+    },
+    {
+      "f": "03.2025",
+      "t": "\"English for Science\" program (online)",
+      "o": "The Innovation Development Agency of the Republic of Uzbekistan"
+    },
+    {
+      "f": "01.2025",
+      "t": "Cybersecurity Job Simulation (online)",
+      "o": "Forage"
+    },
+    {
+      "f": "11.2024",
+      "t": "2024 Aspire Leaders Program (online)",
+      "o": "Aspire Institute"
+    },
+    {
+      "f": "11.2024",
+      "t": "Completed Module 3: Aspire Horizons Course of the 2024 Aspire Leaders Program",
+      "o": "Aspire Institute"
+    },
+    {
+      "f": "10.2024",
+      "t": "International Youth Conference Organization 10th (online)",
+      "o": "The UCLA Luskin School of Public Affairs"
+    },
+    {
+      "f": "09.2024",
+      "t": "Personal and Professional Development (online)",
+      "o": "Aspire Institute"
+    },
+    {
+      "f": "05.2024",
+      "t": "Certificate of participation (online)",
+      "o": "International Youth Conference Organization and The UCLA Luskin School of Public Affairs"
+    },
+    {
+      "f": "05.2024",
+      "t": "Study Tour Certificate of Cultural Exchange (online)",
+      "o": "Hebei Vocational College of Rail Transportation"
+    },
+    {
+      "f": "01.2024",
+      "t": "Training Certificate for Chinese Language Training Course (online)",
+      "o": "Hebei Vocational College of Rail Transportation"
+    }
+  ],
+  "languages": [
+    {
+      "n": {
+        "uz": "Ingliz tili",
+        "ru": "Английский",
+        "en": "English"
+      },
+      "v": [
+        "C1",
+        "C1",
+        "B2",
+        "B2",
+        "B2"
+      ]
+    },
+    {
+      "n": {
+        "uz": "Rus tili",
+        "ru": "Русский",
+        "en": "Russian"
+      },
+      "v": [
+        "C1",
+        "C1",
+        "B2",
+        "B2",
+        "B2"
+      ]
+    },
+    {
+      "n": {
+        "uz": "Xitoy tili",
+        "ru": "Китайский",
+        "en": "Chinese"
+      },
+      "v": [
+        "B2",
+        "B1",
+        "A1",
+        "A2",
+        "A1"
+      ]
+    },
+    {
+      "n": {
+        "uz": "Turk tili",
+        "ru": "Турецкий",
+        "en": "Turkish"
+      },
+      "v": [
+        "B2",
+        "B2",
+        "B2",
+        "B2",
+        "B1"
+      ]
+    },
+    {
+      "n": {
+        "uz": "Nemis tili",
+        "ru": "Немецкий",
+        "en": "German"
+      },
+      "v": [
+        "B2",
+        "B1",
+        "A2",
+        "A2",
+        "A1"
+      ]
+    }
+  ]
+}
