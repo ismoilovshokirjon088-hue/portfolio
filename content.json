@@ -89,9 +89,9 @@
       "st_proj": "Loyihalar",
       "pj_code": "GitHub'da ko'rish",
       "pj_private": "Yopiq repozitoriy. Kirish uchun menga yozing.",
-      "b_title": "350 km/soatda kabina signalizatsiyasi",
+      "b_title": "350+ km/soat: kabina signalizatsiyasi",
       "b_demo": "demo",
-      "b_hint": "Bo'limni bosing: yo'l buziladi, BS to'xtash buyrug'ini yuboradi va poyezdlar o'zlari tormozlanadi.",
+      "b_hint": "Bo'limni bosing: nosozlik qo'yiladi. Pastdagi tezlik raqamini bossangiz, bo'limning tezlik chegarasi o'zgaradi.",
       "b_held": "To'xtagan poyezdlar",
       "b_delay": "Kechikish",
       "b_ai": "AI maslahatchi",
@@ -107,7 +107,9 @@
       "pj_s_app": "Ilova havolasi",
       "pj_s_priv": "Yopiq",
       "b_ho": "Handover",
-      "b_kmh": "km/soat"
+      "b_kmh": "km/soat",
+      "b_speed": "Maksimal tezlik",
+      "b_limit": "{n}-bo'lim: tezlik chegarasi {v} km/soat, o'zgartirish uchun bosing"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
@@ -191,9 +193,9 @@
       "st_proj": "Проектов",
       "pj_code": "Открыть на GitHub",
       "pj_private": "Закрытый репозиторий. Доступ по запросу.",
-      "b_title": "Кабинная сигнализация на 350 км/ч",
+      "b_title": "350+ км/ч: кабинная сигнализация",
       "b_demo": "демо",
-      "b_hint": "Нажмите на участок: путь выйдет из строя, БС отправит приказ остановиться, и поезда затормозят сами.",
+      "b_hint": "Нажмите на участок, чтобы задать неисправность. Нажмите на число скорости под ним, чтобы изменить ограничение участка.",
       "b_held": "Остановлено поездов",
       "b_delay": "Задержка",
       "b_ai": "AI-советник",
@@ -209,7 +211,9 @@
       "pj_s_app": "Ссылка на приложение",
       "pj_s_priv": "Закрытый",
       "b_ho": "Хэндоверы",
-      "b_kmh": "км/ч"
+      "b_kmh": "км/ч",
+      "b_speed": "Макс. скорость",
+      "b_limit": "Участок {n}: ограничение {v} км/ч, нажмите, чтобы изменить"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
@@ -293,9 +297,9 @@
       "st_proj": "Projects",
       "pj_code": "View on GitHub",
       "pj_private": "Private repository. Ask me for access.",
-      "b_title": "Cab signalling at 350 km/h",
+      "b_title": "350+ km/h: cab signalling",
       "b_demo": "demo",
-      "b_hint": "Click a section to inject a fault: the BS sends a stop order and the trains brake by themselves.",
+      "b_hint": "Click a section to inject a fault. Click the speed number under it to change that section's limit.",
       "b_held": "Trains stopped",
       "b_delay": "Delay",
       "b_ai": "AI advisor",
@@ -311,7 +315,9 @@
       "pj_s_app": "App link",
       "pj_s_priv": "Private",
       "b_ho": "Handovers",
-      "b_kmh": "km/h"
+      "b_kmh": "km/h",
+      "b_speed": "Top speed",
+      "b_limit": "Section {n}: speed limit {v} km/h, click to change"
     }
   },
   "edu": [

@@ -222,11 +222,18 @@ html:not(.js) .board { display: none; }
 .b-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
 .b-title { font: 600 0.95rem/1.2 var(--font-d); }
 .b-hint { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
-.b-track { position: relative; height: 176px; }
+.b-track { position: relative; height: 204px; }
 .b-track canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .b-blocks { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-inline: 28px; }
 .b-blocks button { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
 .b-blocks button:hover { background: rgba(56, 210, 255, 0.08); }
+.b-limits { position: absolute; left: 0; right: 0; height: 22px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-inline: 28px; }
+.b-limits button { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; transition: background 0.2s; }
+.b-limits button:hover { background: rgba(56, 210, 255, 0.14); }
+.b-ctrl { display: flex; align-items: center; gap: 8px 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+.b-ctrl label { flex: none; }
+.b-ctrl input[type=range] { flex: 1 1 90px; max-width: 260px; min-width: 0; accent-color: #38D2FF; }
+.b-ctrl output { flex: none; font: 600 0.95rem/1 var(--font-m); color: var(--text); white-space: nowrap; }
 .b-blocks button[aria-pressed="true"] { background: rgba(255, 92, 92, 0.1); }
 .b-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
 .b-kpi { display: flex; gap: 28px; margin: 0; }
@@ -288,8 +295,9 @@ html:not(.js) .board { display: none; }
   .prow { grid-template-columns: minmax(0, 1fr); padding: 26px 4px; }
   .p-act { justify-self: start; text-align: left; }
   .b-hint { margin-left: 0; width: 100%; }
-  .b-track { height: 150px; }
-  .b-blocks { margin-inline: 16px; }
+  .b-track { height: 184px; }
+  .b-blocks, .b-limits { margin-inline: 16px; }
+  .b-ctrl { padding: 10px 16px; }
   .b-foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -361,7 +369,8 @@ html:not(.js) .board { display: none; }
         <h2 class="b-title" id="bTitle" data-i18n="b_title"></h2>
         <p class="b-hint" data-i18n="b_hint"></p>
       </div>
-      <div class="b-track" id="bTrack"><canvas id="trk" aria-hidden="true"></canvas><div class="b-blocks" id="bBlocks"></div></div>
+      <div class="b-ctrl"><label for="bSpeed" data-i18n="b_speed"></label><input type="range" id="bSpeed" min="200" max="400" step="10" value="360"><output id="bSpeedV" for="bSpeed"></output></div>
+      <div class="b-track" id="bTrack"><canvas id="trk" aria-hidden="true"></canvas><div class="b-blocks" id="bBlocks"></div><div class="b-limits" id="bLimits"></div></div>
       <div class="b-foot">
         <dl class="b-kpi"><div><dt data-i18n="b_held"></dt><dd id="kHeld">0</dd></div><div><dt data-i18n="b_delay"></dt><dd id="kDelay">0:00</dd></div><div><dt data-i18n="b_ho"></dt><dd id="kHo">0</dd></div></dl>
         <div class="b-adv-wrap"><span class="b-ai" data-i18n="b_ai"></span><p class="b-adv" id="bAdv" role="status"></p></div>
@@ -801,22 +810,25 @@ html:not(.js) .board { display: none; }
 
     /* ---------- Cab-signalling board: base stations send each high-speed train its movement authority ---------- */
     function initBoard() {
-      var cv = $("trk"), nv = $("net"), host = $("bTrack"), blocksEl = $("bBlocks"), advEl = $("bAdv"), kHeld = $("kHeld"), kDelay = $("kDelay"), kHo = $("kHo");
+      var cv = $("trk"), nv = $("net"), host = $("bTrack"), blocksEl = $("bBlocks"), advEl = $("bAdv"), kHeld = $("kHeld"), kDelay = $("kDelay"), kHo = $("kHo"), limEl = $("bLimits"), spEl = $("bSpeed"), spV = $("bSpeedV");
       var ctx = cv.getContext("2d"), nctx = nv.getContext("2d");
       var N = 10, VMAX = 0.5, ACC = 0.45, DEC = 0.7, LEN = 0.8, GAP = 0.45, MAMAX = 2.2;
       var GO = "61,220,151", CAU = "255,194,90", STOP = "255,92,92", SIG = "56,210,255";
       var MONO = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
-      var fail = [], buttons = [], i;
+      var fail = [], buttons = [], limBtns = [], i;
+      // speed limit of every section in km/h (the line is not equally fast everywhere) and the trains' top speed
+      var LV = [200, 250, 300, 350, 400], lim = [250, 350, 400, 400, 300, 400, 400, 350, 300, 250], topKmh = 360;
+      function k2u(kmh) { return kmh / 350 * VMAX; }
       for (i = 0; i < N; i++) fail.push(false);
       var KMH = 350, BS = [1.5, 3.5, 6.5, 8.5], bsFlash = [0, 0, 0, 0], hoCount = 0, shownHo = -1;
-      // f: each train has its own top speed, so they run 350, 360 and 371 km/h
+      // f: each train has its own top speed (1, 1.02 and 1.04 of the chosen top speed)
       var trains = [
         { p: 1.6, f: 1, v: VMAX, bs: -1, d: 99, kind: 0 },
-        { p: 4.9, f: 1.03, v: VMAX * 1.03, bs: -1, d: 99, kind: 0 },
-        { p: 8.2, f: 1.06, v: VMAX * 1.06, bs: -1, d: 99, kind: 0 }
+        { p: 4.9, f: 1.02, v: VMAX, bs: -1, d: 99, kind: 0 },
+        { p: 8.2, f: 1.04, v: VMAX, bs: -1, d: 99, kind: 0 }
       ];
       var W = 0, H = 0, NW = 0, NH = 0, dpr = 1, padX = 28, running = false, raf = 0, last = 0;
-      var delay = 0, held = 0, avgV = VMAX, shownHeld = -1, shownDelay = "", advSig = null, hold = 0.1;
+      var delay = 0, held = 0, avgV = 1, shownHeld = -1, shownDelay = "", advSig = null, hold = 0.1;
 
       function mod(a) { return ((a % N) + N) % N; }
       function cd(a, b) { var d = Math.abs(a - b); return Math.min(d, N - d); }
@@ -840,7 +852,11 @@ html:not(.js) .board { display: none; }
         var h = 0, sum = 0;
         trains.forEach(function (t, ti) { limit(t, ti); });
         trains.forEach(function (t) {
-          var vm = VMAX * t.f, target = t.d <= 0 ? 0 : Math.min(vm, Math.sqrt(2 * DEC * 0.8 * t.d));   // braking curve
+          // speed allowed by the line: top speed, the limits of the sections the train covers, and braking in time for a slower section ahead
+          var q = mod(t.p), hb = Math.floor(q), tb = Math.floor(mod(q - LEN)), cap = Math.min(k2u(topKmh) * t.f, k2u(lim[hb]), k2u(lim[tb])), si, sj;
+          for (si = 1; si <= 3; si++) { sj = (hb + si) % N; cap = Math.min(cap, Math.sqrt(Math.pow(k2u(lim[sj]), 2) + 2 * DEC * 0.8 * Math.max(0, hb + si - q - t.v * dt))); }
+          t.cap = cap;
+          var target = t.d <= 0 ? 0 : Math.min(cap, Math.sqrt(2 * DEC * 0.8 * t.d));   // braking curve to the end of the movement authority
           if (t.v < target) t.v = Math.min(target, t.v + ACC * dt); else t.v = Math.max(target, t.v - DEC * 1.6 * dt);
           t.p = mod(t.p + t.v * dt);
           // serving base station: switch only when another one is clearly closer (hysteresis)
@@ -849,7 +865,7 @@ html:not(.js) .board { display: none; }
           if (t.bs < 0) t.bs = best;
           else if (best !== t.bs && cd(t.p, BS[best]) + 0.2 < cd(t.p, BS[t.bs])) { t.bs = best; hoCount++; bsFlash[best] = 1; }
           if (t.v < 0.04) h++;
-          sum += t.v / t.f;
+          sum += t.v / Math.max(0.02, t.cap);
         });
         held = h; avgV = sum / trains.length;
         for (var f = 0; f < bsFlash.length; f++) bsFlash[f] = Math.max(0, bsFlash[f] - dt * 1.1);
@@ -930,7 +946,7 @@ html:not(.js) .board { display: none; }
       }
 
       function draw(now) {
-        var k, TW = W - 2 * padX, unit = TW / N, ty = Math.round(H * 0.58), pulse = 0.55 + 0.45 * Math.sin(now / 380);
+        var k, TW = W - 2 * padX, unit = TW / N, ty = Math.round(H * 0.56), pulse = 0.55 + 0.45 * Math.sin(now / 380);
         var L = LEN * unit, hh = Math.max(7, Math.min(17, L * 0.2)), small = L < 40, top = 16;
         ctx.clearRect(0, 0, W, H);
         ctx.font = "500 10.5px " + MONO; ctx.textAlign = "center";
@@ -947,7 +963,13 @@ html:not(.js) .board { display: none; }
             ctx.beginPath(); ctx.moveTo(xc - 6, ty - 7); ctx.lineTo(xc + 6, ty + 7); ctx.moveTo(xc + 6, ty - 7); ctx.lineTo(xc - 6, ty + 7); ctx.stroke();
           }
           ctx.fillStyle = bad ? "rgba(" + STOP + ",0.95)" : "rgba(147,173,203,0.8)";
-          ctx.fillText(String(k + 1), xc, ty + 39);
+          ctx.fillText(String(k + 1), xc, ty + 40);
+        }
+        // speed limit of each section: number and a bar that shows how fast the section is
+        ctx.font = "600 9.5px " + MONO; ctx.textAlign = "center";
+        for (k = 0; k < N; k++) {
+          var lv = lim[k], lc = lv >= 350 ? SIG : (lv >= 300 ? "190,215,240" : CAU), lx = (xOf(k) + xOf(k + 1)) / 2, bw = (unit - 10) * lv / 400;
+          ctx.fillStyle = "rgba(" + lc + ",0.95)"; ctx.fillText(String(lv), lx, ty + 56); ctx.fillRect(lx - bw / 2, ty + 61, bw, 2);
         }
         ctx.strokeStyle = "rgba(147,173,203,0.3)"; ctx.lineWidth = 1;
         for (k = 0; k <= N; k++) { ctx.beginPath(); ctx.moveTo(xOf(k), ty - 4); ctx.lineTo(xOf(k), ty + 4); ctx.stroke(); }
@@ -976,7 +998,7 @@ html:not(.js) .board { display: none; }
           var q = mod(t.p), antenna = [], c;
           [0, TW].forEach(function (off) {
             ctx.save(); ctx.beginPath(); ctx.rect(padX - 1, 0, TW + 2, H); ctx.clip();
-            var a = hst(xOf(q) + off, L, ty, hh, t.v / (VMAX * 1.06), small); antenna.push(a);
+            var a = hst(xOf(q) + off, L, ty, hh, Math.min(1, t.v / (VMAX * 400 / 350)), small); antenna.push(a);
             ctx.restore();
           });
           var bxp = xOf(BS[t.bs < 0 ? 0 : t.bs]), pick = null;
@@ -995,8 +1017,8 @@ html:not(.js) .board { display: none; }
         });
         // stations at both ends of the corridor
         ctx.font = "500 11.5px Onest, 'Segoe UI', Arial, sans-serif"; ctx.fillStyle = "rgba(147,173,203,0.95)";
-        ctx.textAlign = "left"; ctx.fillText(T("b_s1"), padX, H - 8);
-        ctx.textAlign = "right"; ctx.fillText(T("b_s2"), W - padX, H - 8);
+        ctx.textAlign = "left"; ctx.fillText(T("b_s1"), padX, H - 6);
+        ctx.textAlign = "right"; ctx.fillText(T("b_s2"), W - padX, H - 6);
         drawNet();
       }
 
@@ -1005,7 +1027,7 @@ html:not(.js) .board { display: none; }
       var W1 = [[2.2, 0.8, 0.5], [0.6, 2.0, 1.2], [1.4, 1.1, 2.1], [0.3, 0.9, 1.6]];
       function drawNet() {
         var nf = fail.some(Boolean) ? 1 : 0.1;
-        var inp = [nf, Math.min(1, held / 2), Math.min(1, 1 - avgV / VMAX)];
+        var inp = [nf, Math.min(1, held / 2), Math.max(0, Math.min(1, 1 - avgV))];
         var hid = W1.map(function (r) { return sig(r[0] * inp[0] + r[1] * inp[1] + r[2] * inp[2] - 1.1); });
         var tgt = sig(2.6 * (hid[0] * 0.9 + hid[1] * 0.7 + hid[2] * 0.8 + hid[3] * 0.5 - 1.2));
         hold += (tgt - hold) * 0.12;
@@ -1051,6 +1073,8 @@ html:not(.js) .board { display: none; }
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = host.clientWidth; H = host.clientHeight; NW = nv.clientWidth; NH = nv.clientHeight;
         padX = parseFloat(getComputedStyle(blocksEl).marginLeft) || 28;
+        var tyy = Math.round(H * 0.56);
+        blocksEl.style.bottom = Math.max(0, H - (tyy + 44)) + "px"; limEl.style.top = (tyy + 45) + "px";
         cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         nv.width = Math.round(NW * dpr); nv.height = Math.round(NH * dpr); nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         draw(performance.now());
@@ -1064,11 +1088,13 @@ html:not(.js) .board { display: none; }
       function start() { if (running || reduce) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
       function stop() { running = false; cancelAnimationFrame(raf); }
 
-      function toggle(n) {
-        fail[n] = !fail[n]; buttons[n].setAttribute("aria-pressed", String(fail[n]));
+      function settle() {
         if (reduce) { for (var s = 0; s < 200; s++) step(0.05); draw(performance.now()); syncText(false); }
         else syncText(false);
       }
+      function toggle(n) { fail[n] = !fail[n]; buttons[n].setAttribute("aria-pressed", String(fail[n])); settle(); }
+      function limLabel(n) { limBtns[n].setAttribute("aria-label", T("b_limit").replace("{n}", String(n + 1)).replace("{v}", String(lim[n]))); }
+      function speedText() { spV.textContent = topKmh + " " + T("b_kmh"); }
 
       for (i = 0; i < N; i++) {
         (function (n) {
@@ -1077,6 +1103,15 @@ html:not(.js) .board { display: none; }
           blocksEl.appendChild(bt); buttons.push(bt);
         })(i);
       }
+      for (i = 0; i < N; i++) {
+        (function (n) {
+          var bt = el("button"); bt.type = "button";
+          bt.addEventListener("click", function () { lim[n] = LV[(LV.indexOf(lim[n]) + 1) % LV.length]; limLabel(n); if (reduce) { settle(); } else { draw(performance.now()); } });
+          limEl.appendChild(bt); limBtns.push(bt);
+        })(i);
+      }
+      spEl.value = String(topKmh); speedText();
+      spEl.addEventListener("input", function () { topKmh = +spEl.value || 350; speedText(); settle(); });
       if (window.ResizeObserver) new ResizeObserver(layout).observe(host); else window.addEventListener("resize", layout);
       if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) start(); else stop(); }).observe(host);
       else start();
@@ -1085,6 +1120,7 @@ html:not(.js) .board { display: none; }
       return {
         lang: function () {
           buttons.forEach(function (bt, n) { bt.setAttribute("aria-label", T("b_block").replace("{n}", String(n + 1))); });
+          limBtns.forEach(function (bt, n) { limLabel(n); }); speedText();
           advSig = null; syncText(true); layout();
         },
         reset: function () { fail = fail.map(function () { return false; }); }
