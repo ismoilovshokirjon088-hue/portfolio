@@ -9,7 +9,7 @@
   "ui": {
     "uz": {
       "role": "PhD tadqiqotchi va assistent-o'qituvchi, Toshkent davlat transport universiteti",
-      "sub": "Simsiz aloqa uchun AI/ML, temir yo'l signalizatsiyasi va LTE-R. Toshkent, O'zbekiston.",
+      "sub": "Simsiz tarmoqlar uchun AI va mashinaviy o'qitish, temir yo'l aloqasiga (LTE-R, FRMCS) tatbiq etilgan. Toshkent, O'zbekiston.",
       "st_pub": "Maqolalar",
       "st_prog": "Xalqaro dasturlar",
       "st_lang": "Tillar",
@@ -47,15 +47,15 @@
       "tz_edu": "PhD, magistratura, bakalavriat va kurslar",
       "tz_exp": "Universitet, Najot Ta'lim va xalqaro stajirovkalar",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
-      "tz_proj": "AI health scanner va plagiat tekshiruvchi",
+      "tz_proj": "AI ilovalar, simulyatorlar va tadqiqot kodi",
       "tz_pub": "2024 yildagi uchta maqola",
       "tz_awards": "Stipendiya va sertifikatlar",
       "tz_skills": "Besh til va dasturlar",
       "tz_contact": "Email va LinkedIn",
-      "ab_s1": "Temir yo'l va aloqa",
-      "ab_p1": "Toshkent davlat transport universitetida assistent-o'qituvchi va PhD tadqiqotchiman. Tadqiqot yo'nalishlarim: simsiz aloqa uchun AI/ML, temir yo'lda LTE-R va FRMCS, 5G/6G, mobillikni boshqarish, radio tarmoqni rejalashtirish va handover optimizatsiyasi. Magistrlik darajamni temir yo'l transportida avtomatika va telemexanika bo'yicha olganman. Doktorlik ishim yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa va multimedia xizmatlarini takomillashtirishga bag'ishlangan (LTE-R).",
-      "ab_s2": "Sun'iy intellekt",
-      "ab_p2": "Sun'iy intellekt bilan ham ishlayman: 2025 yil dekabrdan 2026 yil iyungacha Najot Ta'limning AI bo'limida stajyor bo'lganman, u yerda Prompt Engineering kursida o'qiganman. O'z AI loyihalarimni davom ettiraman.",
+      "ab_s1": "Sun'iy intellekt va mashinaviy o'qitish",
+      "ab_p1": "Tadqiqotim simsiz aloqa uchun sun'iy intellekt va mashinaviy o'qitishga bag'ishlangan: 5G/6G va temir yo'l tarmoqlarida mobillikni boshqarish, handover optimizatsiyasi va radio tarmoqni rejalashtirish. 2025 yil dekabrdan 2026 yil iyungacha Najot Ta'limning AI bo'limida stajyor bo'lganman va Prompt Engineering kursida o'qiganman. Katta til modellaridan foydalanadigan ilovalar hamda Python va TypeScript'da simulyatorlar yarataman.",
+      "ab_s2": "Temir yo'l aloqasi",
+      "ab_p2": "Temir yo'l — bu ishlarimni qo'llaydigan soha. Toshkent davlat transport universitetida assistent-o'qituvchi va PhD tadqiqotchiman. Magistrlik darajamni temir yo'l transportida avtomatika va telemexanika bo'yicha olganman. Doktorlik ishim yuqori tezlikli poyezdlarda maxsus texnologik mobil aloqa va multimedia xizmatlarini takomillashtirishga bag'ishlangan (LTE-R, FRMCS).",
       "ab_s3": "Xalqaro tajriba",
       "ab_p3": "Aspire Leaders, OMLAS va Kectil kabi xalqaro dasturlarda qatnashganman, AQSh, Hindiston va Yaponiya tashkilotlari bilan masofadan ishlaganman.",
       "sk_h1": "Tillar",
@@ -66,15 +66,15 @@
       "th_si": "Suhbat",
       "th_w": "Yozish",
       "sk_h2": "Dasturlar va ko'nikmalar",
-      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Transport marshrutlarini tayyorlash va dispetcherlik dasturiy tizimlarini boshqarish.",
+      "sk_text": "Python (NumPy, SciPy, Matplotlib), TypeScript, React, FastAPI, Gemini API, Git va GitHub, Vercel, Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Transport marshrutlarini tayyorlash va dispetcherlik dasturiy tizimlarini boshqarish.",
       "ct_loc": "Toshkent, O'zbekiston",
       "greet": "Salom, men",
       "pre": "Va men",
       "typed": [
+        "AI/ML tadqiqotchisiman",
         "PhD tadqiqotchiman",
         "assistent-o'qituvchiman",
-        "signalizatsiya mutaxassisiman",
-        "AI/ML tadqiqotchisiman"
+        "AI vositalari yaratuvchisiman"
       ],
       "cta_contact": "Bog'lanish",
       "cta_exp": "Tajribani ko'rish",
@@ -84,11 +84,14 @@
       "copy_phone": "Raqamni nusxalash",
       "toast_email": "Email nusxalandi",
       "toast_phone": "Raqam nusxalandi",
-      "toast_fail": "Nusxalab bo'lmadi. Matnni belgilab, qo'lda nusxalang."
+      "toast_fail": "Nusxalab bo'lmadi. Matnni belgilab, qo'lda nusxalang.",
+      "st_proj": "Loyihalar",
+      "pj_code": "GitHub'da ko'rish",
+      "pj_private": "Yopiq repozitoriy. Kirish uchun menga yozing."
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
-      "sub": "AI/ML для беспроводной связи, железнодорожная сигнализация и LTE-R. Ташкент, Узбекистан.",
+      "sub": "ИИ и машинное обучение для беспроводных сетей, применённые к железнодорожной связи (LTE-R, FRMCS). Ташкент, Узбекистан.",
       "st_pub": "Публикации",
       "st_prog": "Международные программы",
       "st_lang": "Языков",
@@ -126,15 +129,15 @@
       "tz_edu": "PhD, магистратура, бакалавриат и курсы",
       "tz_exp": "Университет, Najot Ta'lim и международные стажировки",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
-      "tz_proj": "AI health scanner и проверка на плагиат",
+      "tz_proj": "AI-приложения, симуляторы и исследовательский код",
       "tz_pub": "Три статьи 2024 года",
       "tz_awards": "Стипендия и сертификаты",
       "tz_skills": "Пять языков и программы",
       "tz_contact": "Email и LinkedIn",
-      "ab_s1": "Железная дорога и связь",
-      "ab_p1": "Я ассистент и PhD-исследователь Ташкентского государственного транспортного университета. Направления исследований: AI/ML для беспроводной связи, LTE-R и FRMCS на железной дороге, 5G/6G, управление мобильностью, планирование радиосети и оптимизация хэндовера. Степень магистра получил по автоматике и телемеханике на железнодорожном транспорте. Докторская работа посвящена совершенствованию специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (LTE-R).",
-      "ab_s2": "Искусственный интеллект",
-      "ab_p2": "Работаю и с искусственным интеллектом: с декабря 2025 по июнь 2026 года был стажёром в отделе AI в Najot Ta'lim, где учился на курсе Prompt Engineering. Продолжаю развивать собственные AI-проекты.",
+      "ab_s1": "Искусственный интеллект и машинное обучение",
+      "ab_p1": "Моё исследование — искусственный интеллект и машинное обучение для беспроводной связи: управление мобильностью, оптимизация хэндовера и планирование радиосетей для 5G/6G и железнодорожных сетей. С декабря 2025 по июнь 2026 года был стажёром в отделе AI в Najot Ta'lim и учился на курсе Prompt Engineering. Создаю приложения на основе больших языковых моделей и симуляторы на Python и TypeScript.",
+      "ab_s2": "Железнодорожная связь",
+      "ab_p2": "Железная дорога — область, где я применяю эти работы. Я ассистент и PhD-исследователь Ташкентского государственного транспортного университета. Степень магистра получил по автоматике и телемеханике на железнодорожном транспорте. Докторская работа посвящена совершенствованию специальных технологических систем мобильной связи и мультимедийных услуг на высокоскоростных поездах (LTE-R, FRMCS).",
       "ab_s3": "Международный опыт",
       "ab_p3": "Участвовал в международных программах Aspire Leaders, OMLAS и Kectil, удалённо работал с организациями из США, Индии и Японии.",
       "sk_h1": "Языки",
@@ -145,15 +148,15 @@
       "th_si": "Диалог",
       "th_w": "Письмо",
       "sk_h2": "Программы и навыки",
-      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Подготовка транспортных маршрутов и управление диспетчерскими программными системами.",
+      "sk_text": "Python (NumPy, SciPy, Matplotlib), TypeScript, React, FastAPI, Gemini API, Git и GitHub, Vercel, Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Подготовка транспортных маршрутов и управление диспетчерскими программными системами.",
       "ct_loc": "Ташкент, Узбекистан",
       "greet": "Привет, я",
       "pre": "Я —",
       "typed": [
+        "исследователь AI/ML",
         "PhD-исследователь",
         "ассистент-преподаватель",
-        "специалист по сигнализации",
-        "исследователь AI/ML"
+        "разработчик AI-инструментов"
       ],
       "cta_contact": "Связаться",
       "cta_exp": "Смотреть опыт",
@@ -163,11 +166,14 @@
       "copy_phone": "Скопировать номер",
       "toast_email": "Email скопирован",
       "toast_phone": "Номер скопирован",
-      "toast_fail": "Не удалось скопировать. Выделите текст и скопируйте вручную."
+      "toast_fail": "Не удалось скопировать. Выделите текст и скопируйте вручную.",
+      "st_proj": "Проектов",
+      "pj_code": "Открыть на GitHub",
+      "pj_private": "Закрытый репозиторий. Доступ по запросу."
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
-      "sub": "AI/ML for wireless communications, railway signalling and LTE-R. Tashkent, Uzbekistan.",
+      "sub": "AI and machine learning for wireless networks, applied to railway communication (LTE-R, FRMCS). Tashkent, Uzbekistan.",
       "st_pub": "Publications",
       "st_prog": "International programs",
       "st_lang": "Languages",
@@ -205,15 +211,15 @@
       "tz_edu": "PhD, master's, bachelor's and courses",
       "tz_exp": "University, Najot Ta'lim and international internships",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
-      "tz_proj": "AI health scanner and plagiarism checker",
+      "tz_proj": "AI apps, simulators and research code",
       "tz_pub": "Three articles from 2024",
       "tz_awards": "Scholarship and certificates",
       "tz_skills": "Five languages and software",
       "tz_contact": "Email and LinkedIn",
-      "ab_s1": "Railways and communications",
-      "ab_p1": "I am an assistant lecturer and PhD researcher at Tashkent State Transport University. My research areas are AI/ML for wireless communications, LTE-R and FRMCS for railways, 5G/6G, mobility management, radio network planning and handover optimization. My master's degree is in automation and telemechanics in railway transportation. My doctoral work focuses on improving special technological mobile communication systems and multimedia services on high-speed trains (LTE-R).",
-      "ab_s2": "Artificial intelligence",
-      "ab_p2": "I also work with AI: from December 2025 to June 2026 I was an intern in the AI department at Najot Ta'lim, where I studied on the Prompt Engineering course. I continue to build my own AI projects.",
+      "ab_s1": "AI and machine learning",
+      "ab_p1": "My research is AI and machine learning for wireless communications: mobility management, handover optimization and radio network planning for 5G/6G and railway networks. From December 2025 to June 2026 I was an intern in the AI department at Najot Ta'lim, where I studied Prompt Engineering. I build apps that use large language models, and simulators in Python and TypeScript.",
+      "ab_s2": "Railway communications",
+      "ab_p2": "Railways are where I apply this work. I am an assistant lecturer and PhD researcher at Tashkent State Transport University. My master's degree is in automation and telemechanics in railway transportation. My doctoral work focuses on improving special technological mobile communication systems and multimedia services on high-speed trains (LTE-R, FRMCS).",
       "ab_s3": "International experience",
       "ab_p3": "I have taken part in international programs such as Aspire Leaders, OMLAS and Kectil, and worked remotely with organizations in the United States, India and Japan.",
       "sk_h1": "Languages",
@@ -224,15 +230,15 @@
       "th_si": "Spoken interaction",
       "th_w": "Writing",
       "sk_h2": "Software and skills",
-      "sk_text": "Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Preparing transportation routes and managing dispatch software systems.",
+      "sk_text": "Python (NumPy, SciPy, Matplotlib), TypeScript, React, FastAPI, Gemini API, Git and GitHub, Vercel, Microsoft Office (Word, Excel, PowerPoint, Outlook), Adobe Photoshop, 3ds Max, MATLAB, LTE, Google Drive, Prompt Engineering, LinkedIn, Instagram, Facebook. Preparing transportation routes and managing dispatch software systems.",
       "ct_loc": "Tashkent, Uzbekistan",
       "greet": "Hello, I'm",
       "pre": "And I'm",
       "typed": [
+        "an AI/ML researcher",
         "a PhD researcher",
         "an assistant lecturer",
-        "a railway signalling specialist",
-        "an AI/ML researcher"
+        "a builder of AI tools"
       ],
       "cta_contact": "Get in touch",
       "cta_exp": "View experience",
@@ -242,7 +248,10 @@
       "copy_phone": "Copy phone number",
       "toast_email": "Email copied",
       "toast_phone": "Phone number copied",
-      "toast_fail": "Couldn't copy. Select the text and copy it manually."
+      "toast_fail": "Couldn't copy. Select the text and copy it manually.",
+      "st_proj": "Projects",
+      "pj_code": "View on GitHub",
+      "pj_private": "Private repository. Ask me for access."
     }
   },
   "edu": [
@@ -517,15 +526,45 @@
   ],
   "projects": [
     {
-      "f": "11.2025",
-      "to": "now",
-      "t": "Multilingual Plagiarism Checker",
+      "f": "09.2026",
+      "t": "HST SecureComm",
       "o": {
-        "uz": "Ko'p tilli plagiat tekshiruvchi. Ish davom etmoqda.",
-        "ru": "Проверка текстов на плагиат на нескольких языках. Работа продолжается.",
-        "en": "A plagiarism checker for several languages. Work in progress."
+        "uz": "Yuqori tezlikli temir yo'llarda operativ radioaloqaning identifikatsiyasi, autentifikatsiyasi va verifikatsiyasini modellashtiruvchi platforma. Haqiqiy yo'laklar bo'ylab handover vaqt zaxirasi, Doppler siljishi va replay hujumlarini hisoblaydi. Oflayn zaxira rejimli AI diagnostika yordamchisi bor. Interfeys o'zbek, rus va ingliz tillarida.",
+        "ru": "Платформа моделирования идентификации, аутентификации и верификации оперативной радиосвязи на высокоскоростных железных дорогах. Считает запас времени хэндовера, доплеровский сдвиг и атаки повторного воспроизведения на реальных коридорах. Есть AI-ассистент диагностики с автономным резервным режимом. Интерфейс на узбекском, русском и английском.",
+        "en": "A simulation platform for identification, authentication and verification of operational radio on high-speed railways. It calculates handover time margins, Doppler shift and replay attacks along real corridors, and includes an AI diagnostic assistant with an offline fallback. The interface is in Uzbek, Russian and English."
       },
-      "u": "https://ai.studio/apps/drive/1avKrQmzrWRxsK0QREhKMPfPzj6bPcDjo?fullscreenApplet=true"
+      "x": "React, TypeScript, Leaflet, PostGIS, Gemini API"
+    },
+    {
+      "f": "2026",
+      "t": "LTE-R train control simulation",
+      "o": {
+        "uz": "LTE-R poyezd boshqaruvi aloqasining kechikishi va ishonchliligi haqidagi maqolam uchun takrorlanadigan simulyatsiya kodi. Diskret hodisalar dvigateli har ishga tushganda yetti navbat modeli bilan tekshiriladi, seed berilgan va bitma-bit takrorlanadi. Handover, HARQ va ustuvorlikli rejalashtirish bor. Kechikish, ishonchlilik va tezlikka qarab uzilish grafiklarini chiqaradi. Maqola MDPI Network'ga yuborilgan.",
+        "ru": "Воспроизводимый код симуляции к моей статье о задержке и надёжности связи управления поездами LTE-R. Дискретно-событийный движок при каждом запуске сверяется с семью аналитическими моделями очередей, использует фиксированный seed и воспроизводится бит в бит. Есть хэндовер, HARQ и приоритетное планирование. Строит графики задержки, надёжности и вероятности перерыва связи от скорости. Статья подана в MDPI Network.",
+        "en": "Reproducible simulation code for my paper on latency and reliability of LTE-R train control communication. A discrete-event engine is checked against seven queueing models on every run, uses a fixed seed and reproduces bit for bit. It covers handover, HARQ and priority scheduling, and produces the delay, reliability and outage-versus-speed figures. The manuscript is submitted to MDPI Network."
+      },
+      "x": "Python, NumPy, SciPy, Matplotlib, MIT license",
+      "u": "https://github.com/ismoilovshokirjon088-hue/LTE-R-simulation"
+    },
+    {
+      "f": "11.2026",
+      "t": "LTE-R digital twin and radio planner",
+      "o": {
+        "uz": "O'zbekiston temir yo'llarida LTE-R radio qamrovini rejalashtirish va modellashtirish uchun desktop va veb platforma: tarqalish modellari, radio rejalashtiruvchi, marshrut tadqiqotlari, 3D poyezdlar va OpenRailwayMap qatlami. Python backend raqamli egizak ishlatadi: simulyatsiya qilingan tayanch stansiya telemetriyasi, relslar va signal relelari uchun prognozli ta'mirlash, tortish quvvati hamda jamming va paket kiritish stsenariylari, anomaliyaga asoslangan hujumni aniqlash.",
+        "ru": "Десктопная и веб-платформа для планирования и моделирования радиопокрытия LTE-R на железных дорогах Узбекистана: модели распространения, радиопланировщик, маршрутные исследования, 3D-поезда и слой OpenRailwayMap. Бэкенд на Python запускает цифровой двойник: имитированная телеметрия базовых станций, прогнозное обслуживание рельсов и сигнальных реле, тяговое питание, сценарии подавления сигнала и внедрения пакетов с обнаружением вторжений по аномалиям.",
+        "en": "A desktop and web platform for planning and simulating LTE-R radio coverage along Uzbekistan's railways: propagation models, a radio planner, route studies, 3D trains and an OpenRailwayMap layer. The Python backend runs a digital twin with simulated base-station telemetry, predictive maintenance for rails and signalling relays, traction power, and jamming and packet-injection scenarios with anomaly-based intrusion detection."
+      },
+      "x": "React, TypeScript, Electron, Python, FastAPI"
+    },
+    {
+      "f": "08.2026",
+      "t": "Domix",
+      "o": {
+        "uz": "O'zbekiston uchun ko'chmas mulk platformasi: ijara va sotuv e'lonlari bitta xaritada. LLM yordamchi e'lonlar bo'yicha savollarga javob beradi, AI vositalari ijara narxini baholaydi va e'lon matnini yozadi. Kunduzgi va tungi rejim, shahar va tuman filtrlari, egasi bilan to'g'ridan-to'g'ri chat.",
+        "ru": "Платформа недвижимости для Узбекистана: объявления об аренде и продаже на одной карте. LLM-ассистент отвечает на вопросы об объявлениях, AI-инструменты оценивают стоимость аренды и пишут описания. Дневная и ночная темы, фильтры по городу и району, прямой чат с владельцем.",
+        "en": "A real estate platform for Uzbekistan with rental and sale listings on one map. An LLM assistant answers questions about listings, and AI tools estimate rental prices and write listing descriptions. It has day and night themes, filters by city and district, and direct chat with the owner."
+      },
+      "x": "React, TypeScript, Firebase, Gemini API, Leaflet"
     },
     {
       "f": "10.2025",
@@ -537,6 +576,41 @@
         "en": "An AI health scanner app. Work in progress."
       },
       "u": "https://ai.studio/apps/drive/1p-PAYUQ8vV6SqnOhQ49ftTGTFhuoD5Ch?fullscreenApplet=true"
+    },
+    {
+      "f": "11.2025",
+      "to": "now",
+      "t": "Multilingual Plagiarism Checker",
+      "o": {
+        "uz": "Ko'p tilli plagiat tekshiruvchi. Ish davom etmoqda.",
+        "ru": "Проверка текстов на плагиат на нескольких языках. Работа продолжается.",
+        "en": "A plagiarism checker for several languages. Work in progress."
+      },
+      "u": "https://ai.studio/apps/drive/1avKrQmzrWRxsK0QREhKMPfPzj6bPcDjo?fullscreenApplet=true"
+    },
+    {
+      "f": "09.2026",
+      "t": "Train–Dispatcher LTE-R radio simulation",
+      "o": {
+        "uz": "Poyezd va dispetcher o'rtasidagi operativ radioaloqaning LTE-R'da simulyatsiyasi. Okumura-Hata yo'qotishi, Doppler siljishi, Erlang-B bloklanishi, SINR va Shannon sig'imi 3GPP va UIC formulalari bo'yicha hisoblanadi, formulalar LaTeX ko'rinishida ko'rsatiladi. O'zbekiston tayanch stansiyalari qamrov xaritasi, 3D yo'lak ko'rinishi, dispetcher va mashinist kabinasi konsollari bor.",
+        "ru": "Симуляция оперативной радиосвязи «поезд — диспетчер» в LTE-R. Считает потери по Окумуре-Хате, доплеровский сдвиг, блокировку по Эрлангу B, SINR и пропускную способность по Шеннону по формулам 3GPP и UIC, формулы показаны в LaTeX. Есть карта покрытия базовых станций Узбекистана, 3D-вид коридора, консоли диспетчера и кабины машиниста.",
+        "en": "A simulation of train–dispatcher operational radio communication on LTE-R. It computes Okumura-Hata path loss, Doppler shift, Erlang-B blocking, SINR and Shannon capacity using 3GPP and UIC formulas shown in LaTeX. It also has a coverage explorer for Uzbekistan's base stations, a 3D corridor view, and dispatcher and train cab consoles."
+      },
+      "x": "React, TypeScript, Three.js, Recharts, KaTeX"
+    },
+    {
+      "f": "09.2026",
+      "t": {
+        "uz": "Radioelektron qurilmalar va tizimlar kafedrasi portali",
+        "ru": "Портал кафедры «Радиоэлектронные устройства и системы»",
+        "en": "Radio-electronic Devices and Systems department portal"
+      },
+      "o": {
+        "uz": "Toshkent davlat transport universitetidagi kafedraning akademik portali. O'qituvchilar portfolio yuritadi va hujjat yuklaydi, KPI paneli natijalarni kuzatadi, ma'murlar yangiliklar, dasturlar va laboratoriyalarni boshqaradi.",
+        "ru": "Академический портал кафедры Ташкентского государственного транспортного университета. Преподаватели ведут портфолио и загружают документы, панель KPI отслеживает результаты, администраторы управляют новостями, программами и лабораториями.",
+        "en": "The academic portal of a department at Tashkent State Transport University. Teachers keep portfolios and upload documents, a KPI dashboard tracks results, and administrators manage news, programs and labs."
+      },
+      "x": "React, TypeScript, Gemini API"
     }
   ],
   "publications": [
