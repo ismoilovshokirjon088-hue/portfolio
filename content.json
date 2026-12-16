@@ -600,7 +600,8 @@
         "ru": "AI-сайт, который создаёт редактируемые презентации PowerPoint (.pptx) для технических докладов. Вы загружаете файл или ссылку на сайт, AI задаёт несколько вопросов о презентации и собирает слайды: схемы в стиле Visio, формулы, таблицы и графики. Сайт на узбекском, русском и английском, слайды также на узбекской кириллице. Работа продолжается.",
         "en": "An AI website that builds editable PowerPoint (.pptx) decks for technical presentations. You upload a file or a website link, the AI asks a few questions about the deck, then builds the slides with Visio-style diagrams, formulas, tables and charts. The site is in Uzbek, Russian and English, and slides can also be in Uzbek Cyrillic. Work in progress."
       },
-      "x": "Next.js, TypeScript, PptxGenJS, ELK, MathJax, Claude API, Gemini API"
+      "x": "Next.js, TypeScript, PptxGenJS, ELK, MathJax, Claude API, Gemini API",
+      "u": "https://pptmaker-prototype.vercel.app"
     },
     {
       "f": "09.2026",
