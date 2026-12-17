@@ -44,12 +44,12 @@
       "h_awards": "Mukofotlar va sertifikatlar",
       "h_skills": "Tillar va ko'nikmalar",
       "tz_about": "Tadqiqot yo'nalishlari, sun'iy intellekt va xalqaro tajriba",
-      "tz_edu": "PhD, magistratura, bakalavriat va kurslar",
+      "tz_edu": "PhD, magistratura, bakalavriat va kurs",
       "tz_exp": "Universitet, Najot Ta'lim va xalqaro stajirovkalar",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
       "tz_proj": "AI ilovalar, simulyatorlar va tadqiqot kodi",
       "tz_pub": "2024 yildagi uchta maqola",
-      "tz_awards": "Stipendiya va sertifikatlar",
+      "tz_awards": "Stipendiya, olimpiada diplomi va sertifikatlar",
       "tz_skills": "Besh til va dasturlar",
       "tz_contact": "Email va LinkedIn",
       "ab_s1": "Sun'iy intellekt va mashinaviy o'qitish",
@@ -152,12 +152,12 @@
       "h_awards": "Награды и сертификаты",
       "h_skills": "Языки и навыки",
       "tz_about": "Направления исследований, ИИ и международный опыт",
-      "tz_edu": "PhD, магистратура, бакалавриат и курсы",
+      "tz_edu": "PhD, магистратура, бакалавриат и курс",
       "tz_exp": "Университет, Najot Ta'lim и международные стажировки",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
       "tz_proj": "AI-приложения, симуляторы и исследовательский код",
       "tz_pub": "Три статьи 2024 года",
-      "tz_awards": "Стипендия и сертификаты",
+      "tz_awards": "Стипендия, диплом олимпиады и сертификаты",
       "tz_skills": "Пять языков и программы",
       "tz_contact": "Email и LinkedIn",
       "ab_s1": "Искусственный интеллект и машинное обучение",
@@ -260,12 +260,12 @@
       "h_awards": "Honours and certificates",
       "h_skills": "Languages and skills",
       "tz_about": "Research focus, AI and international experience",
-      "tz_edu": "PhD, master's, bachelor's and courses",
+      "tz_edu": "PhD, master's, bachelor's and a course",
       "tz_exp": "University, Najot Ta'lim and international internships",
       "tz_prog": "Aspire Leaders, OMLAS, Kectil",
       "tz_proj": "AI apps, simulators and research code",
       "tz_pub": "Three articles from 2024",
-      "tz_awards": "Scholarship and certificates",
+      "tz_awards": "Scholarship, olympiad diploma and certificates",
       "tz_skills": "Five languages and software",
       "tz_contact": "Email and LinkedIn",
       "ab_s1": "AI and machine learning",
@@ -391,36 +391,6 @@
       "o": "Najot Ta'lim, Tashkent",
       "ou": "https://najottalim.uz/",
       "cert": "assets/certs/najot-talim-prompt-engineering.webp"
-    },
-    {
-      "f": "11.2024",
-      "t": "Global Perspective of Frontiers in High-Speed Rail Development",
-      "o": {
-        "uz": "ADB Institute, onlayn",
-        "ru": "ADB Institute, онлайн",
-        "en": "ADB Institute, online"
-      },
-      "cert": "assets/certs/adbi-hsr-global-perspective-2024.webp"
-    },
-    {
-      "lbl": "online",
-      "t": "High-Speed Rail Development: Historical Context and Impact Evaluation",
-      "o": {
-        "uz": "ADB Institute, onlayn",
-        "ru": "ADB Institute, онлайн",
-        "en": "ADB Institute, online"
-      },
-      "cert": "assets/certs/adbi-hsr-historical-context-2024.webp"
-    },
-    {
-      "lbl": "online",
-      "t": "Government Analytics",
-      "o": {
-        "uz": "Jahon banki, onlayn",
-        "ru": "Всемирный банк, онлайн",
-        "en": "The World Bank, online"
-      },
-      "cert": "assets/certs/worldbank-government-analytics-2025.webp"
     }
   ],
   "exp": [
@@ -636,27 +606,6 @@
       "u": "https://pptmaker-prototype.vercel.app"
     },
     {
-      "f": "09.2026",
-      "t": "HST SecureComm",
-      "o": {
-        "uz": "Yuqori tezlikli temir yo'llarda operativ radioaloqaning identifikatsiyasi, autentifikatsiyasi va verifikatsiyasini modellashtiruvchi platforma. Haqiqiy yo'laklar bo'ylab handover vaqt zaxirasi, Doppler siljishi va replay hujumlarini hisoblaydi. Oflayn zaxira rejimli AI diagnostika yordamchisi bor. Interfeys o'zbek, rus va ingliz tillarida.",
-        "ru": "Платформа моделирования идентификации, аутентификации и верификации оперативной радиосвязи на высокоскоростных железных дорогах. Считает запас времени хэндовера, доплеровский сдвиг и атаки повторного воспроизведения на реальных коридорах. Есть AI-ассистент диагностики с автономным резервным режимом. Интерфейс на узбекском, русском и английском.",
-        "en": "A simulation platform for identification, authentication and verification of operational radio on high-speed railways. It calculates handover time margins, Doppler shift and replay attacks along real corridors, and includes an AI diagnostic assistant with an offline fallback. The interface is in Uzbek, Russian and English."
-      },
-      "x": "React, TypeScript, Leaflet, PostGIS, Gemini API"
-    },
-    {
-      "f": "2026",
-      "t": "LTE-R train control simulation",
-      "o": {
-        "uz": "LTE-R poyezd boshqaruvi aloqasining kechikishi va ishonchliligi haqidagi maqolam uchun takrorlanadigan simulyatsiya kodi. Diskret hodisalar dvigateli har ishga tushganda yetti navbat modeli bilan tekshiriladi, seed berilgan va bitma-bit takrorlanadi. Handover, HARQ va ustuvorlikli rejalashtirish bor. Kechikish, ishonchlilik va tezlikka qarab uzilish grafiklarini chiqaradi. Maqola MDPI Network'ga yuborilgan.",
-        "ru": "Воспроизводимый код симуляции к моей статье о задержке и надёжности связи управления поездами LTE-R. Дискретно-событийный движок при каждом запуске сверяется с семью аналитическими моделями очередей, использует фиксированный seed и воспроизводится бит в бит. Есть хэндовер, HARQ и приоритетное планирование. Строит графики задержки, надёжности и вероятности перерыва связи от скорости. Статья подана в MDPI Network.",
-        "en": "Reproducible simulation code for my paper on latency and reliability of LTE-R train control communication. A discrete-event engine is checked against seven queueing models on every run, uses a fixed seed and reproduces bit for bit. It covers handover, HARQ and priority scheduling, and produces the delay, reliability and outage-versus-speed figures. The manuscript is submitted to MDPI Network."
-      },
-      "x": "Python, NumPy, SciPy, Matplotlib, MIT license",
-      "u": "https://github.com/ismoilovshokirjon088-hue/LTE-R-simulation"
-    },
-    {
       "f": "11.2026",
       "t": "LTE-R digital twin and radio planner",
       "o": {
@@ -667,36 +616,14 @@
       "x": "React, TypeScript, Electron, Python, FastAPI"
     },
     {
-      "f": "08.2026",
-      "t": "Domix",
+      "f": "09.2026",
+      "t": "HST SecureComm",
       "o": {
-        "uz": "O'zbekiston uchun ko'chmas mulk platformasi: ijara va sotuv e'lonlari bitta xaritada. LLM yordamchi e'lonlar bo'yicha savollarga javob beradi, AI vositalari ijara narxini baholaydi va e'lon matnini yozadi. Kunduzgi va tungi rejim, shahar va tuman filtrlari, egasi bilan to'g'ridan-to'g'ri chat.",
-        "ru": "Платформа недвижимости для Узбекистана: объявления об аренде и продаже на одной карте. LLM-ассистент отвечает на вопросы об объявлениях, AI-инструменты оценивают стоимость аренды и пишут описания. Дневная и ночная темы, фильтры по городу и району, прямой чат с владельцем.",
-        "en": "A real estate platform for Uzbekistan with rental and sale listings on one map. An LLM assistant answers questions about listings, and AI tools estimate rental prices and write listing descriptions. It has day and night themes, filters by city and district, and direct chat with the owner."
+        "uz": "Yuqori tezlikli temir yo'llarda operativ radioaloqaning identifikatsiyasi, autentifikatsiyasi va verifikatsiyasini modellashtiruvchi platforma. Haqiqiy yo'laklar bo'ylab handover vaqt zaxirasi, Doppler siljishi va replay hujumlarini hisoblaydi. Oflayn zaxira rejimli AI diagnostika yordamchisi bor. Interfeys o'zbek, rus va ingliz tillarida.",
+        "ru": "Платформа моделирования идентификации, аутентификации и верификации оперативной радиосвязи на высокоскоростных железных дорогах. Считает запас времени хэндовера, доплеровский сдвиг и атаки повторного воспроизведения на реальных коридорах. Есть AI-ассистент диагностики с автономным резервным режимом. Интерфейс на узбекском, русском и английском.",
+        "en": "A simulation platform for identification, authentication and verification of operational radio on high-speed railways. It calculates handover time margins, Doppler shift and replay attacks along real corridors, and includes an AI diagnostic assistant with an offline fallback. The interface is in Uzbek, Russian and English."
       },
-      "x": "React, TypeScript, Firebase, Gemini API, Leaflet"
-    },
-    {
-      "f": "10.2025",
-      "to": "now",
-      "t": "AI health scanner",
-      "o": {
-        "uz": "AI asosidagi sog'liq skaneri ilovasi. Ish davom etmoqda.",
-        "ru": "Приложение AI health scanner. Работа продолжается.",
-        "en": "An AI health scanner app. Work in progress."
-      },
-      "u": "https://ai.studio/apps/drive/1p-PAYUQ8vV6SqnOhQ49ftTGTFhuoD5Ch?fullscreenApplet=true"
-    },
-    {
-      "f": "11.2025",
-      "to": "now",
-      "t": "Multilingual Plagiarism Checker",
-      "o": {
-        "uz": "Ko'p tilli plagiat tekshiruvchi. Ish davom etmoqda.",
-        "ru": "Проверка текстов на плагиат на нескольких языках. Работа продолжается.",
-        "en": "A plagiarism checker for several languages. Work in progress."
-      },
-      "u": "https://ai.studio/apps/drive/1avKrQmzrWRxsK0QREhKMPfPzj6bPcDjo?fullscreenApplet=true"
+      "x": "React, TypeScript, Leaflet, PostGIS, Gemini API"
     },
     {
       "f": "09.2026",
@@ -721,6 +648,49 @@
         "en": "The academic portal of my department at Tashkent State Transport University. Teachers keep portfolios and upload documents, a KPI dashboard tracks results, and administrators manage news, programs and labs."
       },
       "x": "React, TypeScript, Gemini API"
+    },
+    {
+      "f": "08.2026",
+      "t": "Domix",
+      "o": {
+        "uz": "O'zbekiston uchun ko'chmas mulk platformasi: ijara va sotuv e'lonlari bitta xaritada. LLM yordamchi e'lonlar bo'yicha savollarga javob beradi, AI vositalari ijara narxini baholaydi va e'lon matnini yozadi. Kunduzgi va tungi rejim, shahar va tuman filtrlari, egasi bilan to'g'ridan-to'g'ri chat.",
+        "ru": "Платформа недвижимости для Узбекистана: объявления об аренде и продаже на одной карте. LLM-ассистент отвечает на вопросы об объявлениях, AI-инструменты оценивают стоимость аренды и пишут описания. Дневная и ночная темы, фильтры по городу и району, прямой чат с владельцем.",
+        "en": "A real estate platform for Uzbekistan with rental and sale listings on one map. An LLM assistant answers questions about listings, and AI tools estimate rental prices and write listing descriptions. It has day and night themes, filters by city and district, and direct chat with the owner."
+      },
+      "x": "React, TypeScript, Firebase, Gemini API, Leaflet"
+    },
+    {
+      "f": "2026",
+      "t": "LTE-R train control simulation",
+      "o": {
+        "uz": "LTE-R poyezd boshqaruvi aloqasining kechikishi va ishonchliligi haqidagi maqolam uchun takrorlanadigan simulyatsiya kodi. Diskret hodisalar dvigateli har ishga tushganda yetti navbat modeli bilan tekshiriladi, seed berilgan va bitma-bit takrorlanadi. Handover, HARQ va ustuvorlikli rejalashtirish bor. Kechikish, ishonchlilik va tezlikka qarab uzilish grafiklarini chiqaradi. Maqola MDPI Network'ga yuborilgan.",
+        "ru": "Воспроизводимый код симуляции к моей статье о задержке и надёжности связи управления поездами LTE-R. Дискретно-событийный движок при каждом запуске сверяется с семью аналитическими моделями очередей, использует фиксированный seed и воспроизводится бит в бит. Есть хэндовер, HARQ и приоритетное планирование. Строит графики задержки, надёжности и вероятности перерыва связи от скорости. Статья подана в MDPI Network.",
+        "en": "Reproducible simulation code for my paper on latency and reliability of LTE-R train control communication. A discrete-event engine is checked against seven queueing models on every run, uses a fixed seed and reproduces bit for bit. It covers handover, HARQ and priority scheduling, and produces the delay, reliability and outage-versus-speed figures. The manuscript is submitted to MDPI Network."
+      },
+      "x": "Python, NumPy, SciPy, Matplotlib, MIT license",
+      "u": "https://github.com/ismoilovshokirjon088-hue/LTE-R-simulation"
+    },
+    {
+      "f": "11.2025",
+      "to": "now",
+      "t": "Multilingual Plagiarism Checker",
+      "o": {
+        "uz": "Ko'p tilli plagiat tekshiruvchi. Ish davom etmoqda.",
+        "ru": "Проверка текстов на плагиат на нескольких языках. Работа продолжается.",
+        "en": "A plagiarism checker for several languages. Work in progress."
+      },
+      "u": "https://ai.studio/apps/drive/1avKrQmzrWRxsK0QREhKMPfPzj6bPcDjo?fullscreenApplet=true"
+    },
+    {
+      "f": "10.2025",
+      "to": "now",
+      "t": "AI health scanner",
+      "o": {
+        "uz": "AI asosidagi sog'liq skaneri ilovasi. Ish davom etmoqda.",
+        "ru": "Приложение AI health scanner. Работа продолжается.",
+        "en": "An AI health scanner app. Work in progress."
+      },
+      "u": "https://ai.studio/apps/drive/1p-PAYUQ8vV6SqnOhQ49ftTGTFhuoD5Ch?fullscreenApplet=true"
     }
   ],
   "publications": [
@@ -749,13 +719,13 @@
   "awards": [
     {
       "f": "03.2026",
-      "t": "Certificate of completion",
+      "t": "Overview of IoT Technologies",
       "o": "Huawei ICT Academy",
       "cert": "assets/certs/huawei-iot-2026.webp"
     },
     {
       "f": "02.2026",
-      "t": "Certificate of completion",
+      "t": "5G Basics: What it's all about",
       "o": "Huawei ICT Academy",
       "cert": "assets/certs/huawei-5g-basics-2026.webp"
     },
@@ -781,15 +751,33 @@
     },
     {
       "f": "10.2025",
-      "t": "Certificate of participation (online)",
-      "o": "One Million Leaders Asia (OMLAS) Fellowship program",
+      "t": {
+        "uz": "Fellowship Program 2025: ishtirok sertifikati (onlayn)",
+        "ru": "Fellowship Program 2025: сертификат участника (онлайн)",
+        "en": "Fellowship Program 2025: certificate of participation (online)"
+      },
+      "o": "One Million Leaders Asia (OMLAS) and NELIS Global",
       "cert": "assets/certs/omlas-participation-2025.webp"
     },
     {
       "f": "10.2025",
-      "t": "Certificate of participation (online)",
+      "t": {
+        "uz": "“Youth-Led Innovation: From Local Projects to Global Impact” panel muhokamasi ishtirokchisi (onlayn)",
+        "ru": "Участник панельной дискуссии “Youth-Led Innovation: From Local Projects to Global Impact” (онлайн)",
+        "en": "Panelist participation: “Youth-Led Innovation: From Local Projects to Global Impact” (online)"
+      },
       "o": "Kectil Armenia NGO for Education and Culture",
       "cert": "assets/certs/kectil-armenia-panel-2025.webp"
+    },
+    {
+      "t": "Government Analytics",
+      "o": {
+        "uz": "Jahon banki, onlayn",
+        "ru": "Всемирный банк, онлайн",
+        "en": "The World Bank, online"
+      },
+      "cert": "assets/certs/worldbank-government-analytics-2025.webp",
+      "f": "04.2025"
     },
     {
       "f": "03.2025",
@@ -803,8 +791,16 @@
     },
     {
       "f": "03.2025",
-      "t": "\"Автоматика и телемеханика на железнодорожном транспорте\" (Railway signalling & interlocking), online",
-      "o": "Омский государственный университет путей сообщения",
+      "t": {
+        "uz": "III darajali diplom: “Temir yo'l transportida avtomatika va telemexanika” III xalqaro talabalar olimpiadasi (onlayn)",
+        "ru": "Диплом III степени: III Международная студенческая олимпиада «Автоматика и телемеханика на железнодорожном транспорте» (онлайн)",
+        "en": "Diploma, 3rd degree: 3rd International Student Olympiad “Automation and Telemechanics in Railway Transport” (online)"
+      },
+      "o": {
+        "uz": "Omsk davlat yo'llar aloqasi universiteti (OmGUPS), Rossiya",
+        "ru": "Омский государственный университет путей сообщения (ОмГУПС), Россия",
+        "en": "Omsk State Transport University (OmGUPS), Russia"
+      },
       "cert": "assets/certs/omgups-olympiad-diploma-2025.webp,assets/certs/omgups-olympiad-certificate-2025.webp"
     },
     {
@@ -827,19 +823,29 @@
     },
     {
       "f": "11.2024",
-      "t": "Completed Module 3: Aspire Horizons Course of the 2024 Aspire Leaders Program",
-      "o": "Aspire Institute"
+      "t": "Global Perspective of Frontiers in High-Speed Rail Development",
+      "o": {
+        "uz": "ADB Institute, onlayn",
+        "ru": "ADB Institute, онлайн",
+        "en": "ADB Institute, online"
+      },
+      "cert": "assets/certs/adbi-hsr-global-perspective-2024.webp"
+    },
+    {
+      "t": "High-Speed Rail Development: Historical Context and Impact Evaluation",
+      "o": {
+        "uz": "ADB Institute, onlayn",
+        "ru": "ADB Institute, онлайн",
+        "en": "ADB Institute, online"
+      },
+      "cert": "assets/certs/adbi-hsr-historical-context-2024.webp",
+      "f": "11.2024"
     },
     {
       "f": "10.2024",
       "t": "International Youth Conference Organization 10th (online)",
       "o": "The UCLA Luskin School of Public Affairs",
       "cert": "assets/certs/iyc-10th-attendance-2024.webp"
-    },
-    {
-      "f": "09.2024",
-      "t": "Personal and Professional Development (online)",
-      "o": "Aspire Institute"
     },
     {
       "f": "05.2024",
