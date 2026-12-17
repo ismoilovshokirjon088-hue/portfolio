@@ -399,7 +399,8 @@
         "uz": "ADB Institute, onlayn",
         "ru": "ADB Institute, онлайн",
         "en": "ADB Institute, online"
-      }
+      },
+      "cert": "assets/certs/adbi-hsr-global-perspective-2024.webp"
     },
     {
       "lbl": "online",
@@ -408,7 +409,8 @@
         "uz": "ADB Institute, onlayn",
         "ru": "ADB Institute, онлайн",
         "en": "ADB Institute, online"
-      }
+      },
+      "cert": "assets/certs/adbi-hsr-historical-context-2024.webp"
     },
     {
       "lbl": "online",
@@ -417,7 +419,8 @@
         "uz": "Jahon banki, onlayn",
         "ru": "Всемирный банк, онлайн",
         "en": "The World Bank, online"
-      }
+      },
+      "cert": "assets/certs/worldbank-government-analytics-2025.webp"
     }
   ],
   "exp": [
@@ -590,7 +593,8 @@
         "uz": "Masofaviy a'zolik. 2025 yilda Kectil Youth Development Program'da stajyor bo'lganman.",
         "ru": "Удалённое участие. В 2025 году проходил стажировку в Kectil Youth Development Program.",
         "en": "Remote membership. Interned with the Kectil Youth Development Program in 2025."
-      }
+      },
+      "cert": "assets/certs/kectil-superior-performance-2025.webp"
     },
     {
       "f": "08.2024",
@@ -746,22 +750,26 @@
     {
       "f": "03.2026",
       "t": "Certificate of completion",
-      "o": "Huawei ICT Academy"
+      "o": "Huawei ICT Academy",
+      "cert": "assets/certs/huawei-iot-2026.webp"
     },
     {
       "f": "02.2026",
       "t": "Certificate of completion",
-      "o": "Huawei ICT Academy"
+      "o": "Huawei ICT Academy",
+      "cert": "assets/certs/huawei-5g-basics-2026.webp"
     },
     {
       "f": "10.2025",
       "t": "Certificate of participation (online)",
-      "o": "One Million Leaders Asia (OMLAS) Fellowship program"
+      "o": "One Million Leaders Asia (OMLAS) Fellowship program",
+      "cert": "assets/certs/omlas-participation-2025.webp"
     },
     {
       "f": "10.2025",
       "t": "Certificate of participation (online)",
-      "o": "Kectil Armenia NGO for Education and Culture"
+      "o": "Kectil Armenia NGO for Education and Culture",
+      "cert": "assets/certs/kectil-armenia-panel-2025.webp"
     },
     {
       "f": "03.2025",
@@ -770,27 +778,32 @@
         "uz": "Toshkent davlat transport universiteti",
         "ru": "Ташкентский государственный транспортный университет",
         "en": "Tashkent State Transport University"
-      }
+      },
+      "cert": "assets/certs/transport-minister-scholarship-2025.webp"
     },
     {
       "f": "03.2025",
       "t": "\"Автоматика и телемеханика на железнодорожном транспорте\" (Railway signalling & interlocking), online",
-      "o": "Омский государственный университет путей сообщения"
+      "o": "Омский государственный университет путей сообщения",
+      "cert": "assets/certs/omgups-olympiad-diploma-2025.webp,assets/certs/omgups-olympiad-certificate-2025.webp"
     },
     {
       "f": "03.2025",
       "t": "\"English for Science\" program (online)",
-      "o": "The Innovation Development Agency of the Republic of Uzbekistan"
+      "o": "The Innovation Development Agency of the Republic of Uzbekistan",
+      "cert": "assets/certs/english-for-science-2024.webp"
     },
     {
       "f": "01.2025",
       "t": "Cybersecurity Job Simulation (online)",
-      "o": "Forage"
+      "o": "Forage",
+      "cert": "assets/certs/forage-cybersecurity-2025.webp"
     },
     {
       "f": "11.2024",
       "t": "2024 Aspire Leaders Program (online)",
-      "o": "Aspire Institute"
+      "o": "Aspire Institute",
+      "cert": "assets/certs/aspire-leaders-2024.webp"
     },
     {
       "f": "11.2024",
@@ -800,7 +813,8 @@
     {
       "f": "10.2024",
       "t": "International Youth Conference Organization 10th (online)",
-      "o": "The UCLA Luskin School of Public Affairs"
+      "o": "The UCLA Luskin School of Public Affairs",
+      "cert": "assets/certs/iyc-10th-attendance-2024.webp"
     },
     {
       "f": "09.2024",
@@ -815,12 +829,14 @@
     {
       "f": "05.2024",
       "t": "Study Tour Certificate of Cultural Exchange (online)",
-      "o": "Hebei Vocational College of Rail Transportation"
+      "o": "Hebei Vocational College of Rail Transportation",
+      "cert": "assets/certs/hebei-study-tour-2024.webp"
     },
     {
       "f": "01.2024",
       "t": "Training Certificate for Chinese Language Training Course (online)",
-      "o": "Hebei Vocational College of Rail Transportation"
+      "o": "Hebei Vocational College of Rail Transportation",
+      "cert": "assets/certs/hebei-chinese-language-2024.webp"
     }
   ],
   "languages": [
