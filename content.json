@@ -381,31 +381,6 @@
       }
     },
     {
-      "f": "01.2026",
-      "t": "Five Million AI Prompters",
-      "o": {
-        "uz": "O'zbekiston Raqamli texnologiyalar vazirligi va Dubai Future Foundation",
-        "ru": "Министерство цифровых технологий Узбекистана и Dubai Future Foundation",
-        "en": "Ministry of Digital Technologies of Uzbekistan and Dubai Future Foundation"
-      },
-      "x": {
-        "uz": "O'zbekiston va BAA hukumatlarining sun'iy intellekt uchun prompt engineering bo'yicha qo'shma tashabbusi.",
-        "ru": "Совместная инициатива правительств Узбекистана и ОАЭ по обучению промпт-инжинирингу для систем ИИ.",
-        "en": "Joint initiative of the governments of Uzbekistan and the UAE on prompt engineering for AI systems."
-      },
-      "cert": "assets/certs/five-million-ai-prompters-2026.webp"
-    },
-    {
-      "f": "01.2026",
-      "t": "Introduction to Generative AI",
-      "o": {
-        "uz": "Google Cloud, Coursera orqali (onlayn)",
-        "ru": "Google Cloud, на Coursera (онлайн)",
-        "en": "Google Cloud, via Coursera (online)"
-      },
-      "cert": "assets/certs/google-cloud-intro-generative-ai-2026.webp"
-    },
-    {
       "f": "10.2025",
       "to": "12.2025",
       "t": {
@@ -783,6 +758,26 @@
       "t": "Certificate of completion",
       "o": "Huawei ICT Academy",
       "cert": "assets/certs/huawei-5g-basics-2026.webp"
+    },
+    {
+      "f": "01.2026",
+      "t": "Five Million AI Prompters",
+      "o": {
+        "uz": "O'zbekiston Raqamli texnologiyalar vazirligi va Dubai Future Foundation",
+        "ru": "Министерство цифровых технологий Узбекистана и Dubai Future Foundation",
+        "en": "Ministry of Digital Technologies of Uzbekistan and Dubai Future Foundation"
+      },
+      "cert": "assets/certs/five-million-ai-prompters-2026.webp"
+    },
+    {
+      "f": "01.2026",
+      "t": "Introduction to Generative AI",
+      "o": {
+        "uz": "Google Cloud, Coursera orqali (onlayn)",
+        "ru": "Google Cloud, на Coursera (онлайн)",
+        "en": "Google Cloud, via Coursera (online)"
+      },
+      "cert": "assets/certs/google-cloud-intro-generative-ai-2026.webp"
     },
     {
       "f": "10.2025",
