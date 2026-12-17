@@ -110,7 +110,10 @@
       "b_kmh": "km/soat",
       "b_speed": "Maksimal tezlik",
       "b_limit": "{n}-bo'lim: tezlik chegarasi {v} km/soat, o'zgartirish uchun bosing",
-      "pj_pin": "Mahkamlangan"
+      "pj_pin": "Mahkamlangan",
+      "cert": "Sertifikat",
+      "cert_hint": "Kattalashtirish uchun ikki marta bosing",
+      "close": "Yopish"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
@@ -215,7 +218,10 @@
       "b_kmh": "км/ч",
       "b_speed": "Макс. скорость",
       "b_limit": "Участок {n}: ограничение {v} км/ч, нажмите, чтобы изменить",
-      "pj_pin": "Закреплено"
+      "pj_pin": "Закреплено",
+      "cert": "Сертификат",
+      "cert_hint": "Дважды нажмите, чтобы увеличить",
+      "close": "Закрыть"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
@@ -320,7 +326,10 @@
       "b_kmh": "km/h",
       "b_speed": "Top speed",
       "b_limit": "Section {n}: speed limit {v} km/h, click to change",
-      "pj_pin": "Pinned"
+      "pj_pin": "Pinned",
+      "cert": "Certificate",
+      "cert_hint": "Double-click to enlarge",
+      "close": "Close"
     }
   },
   "edu": [
@@ -379,7 +388,9 @@
         "ru": "Prompt Engineering (очный курс)",
         "en": "Prompt Engineering (offline course)"
       },
-      "o": "Najot Ta'lim, Tashkent"
+      "o": "Najot Ta'lim, Tashkent",
+      "ou": "https://najottalim.uz/",
+      "cert": "assets/certs/najot-talim-prompt-engineering.webp"
     },
     {
       "f": "11.2024",

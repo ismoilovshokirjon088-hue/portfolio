@@ -192,6 +192,17 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 .tl-t a { color: inherit; }
 .tl-o { margin-top: 6px; color: var(--muted); font-size: 0.95rem; }
 .tl-o a { font-weight: 500; }
+.certs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.cert { padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: zoom-in; overflow: hidden; line-height: 0; transition: border-color 0.2s, transform 0.2s; }
+.cert:hover { border-color: var(--signal); transform: translateY(-2px); }
+.cert:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.cert img { display: block; width: 120px; height: auto; }
+.cert-hint { margin-top: 6px; color: var(--muted); font-size: 0.8rem; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 3vmin; background: rgba(2, 8, 18, 0.88); cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 94vh; width: auto; height: auto; box-shadow: 0 10px 60px rgba(0, 0, 0, 0.6); background: #fff; cursor: default; }
+.lb-x { position: fixed; top: 14px; right: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 28px; line-height: 44px; cursor: pointer; }
+.lb-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cert { transition: none; } .cert:hover { transform: none; } }
 
 /* Projects and awards */
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
@@ -643,10 +654,51 @@ html:not(.js) .board { display: none; }
       return p;
     }
     function extras(parent, it, cls) {
-      if (it.o) parent.appendChild(el("p", cls, V(it.o)));
+      if (it.o) {
+        if (it.ou) { var op = el("p", cls); op.appendChild(link(V(it.o), it.ou)); parent.appendChild(op); }
+        else parent.appendChild(el("p", cls, V(it.o)));
+      }
       if (it.x) parent.appendChild(el("p", cls, V(it.x)));
       if (it.u && it.link !== "title") { var q = el("p", cls); q.appendChild(link(T("open"), it.u)); parent.appendChild(q); }
+      if (it.cert) certs(parent, it);
     }
+    function safeImg(src) { return /^assets\/[\w\/.-]+\.(webp|png|jpe?g)$/i.test(src) ? src : ""; }
+    function certs(parent, it) {
+      var row = el("div", "certs");
+      String(it.cert).split(",").forEach(function (raw) {
+        var src = safeImg(raw.trim()); if (!src) return;
+        var b = el("button", "cert"); b.type = "button";
+        b.setAttribute("aria-label", T("cert") + ": " + V(it.t) + ". " + T("cert_hint"));
+        b.title = T("cert_hint");
+        var im = el("img"); im.alt = T("cert") + ": " + V(it.t); im.loading = "lazy"; im.decoding = "async";
+        im.src = src.replace(/\.webp$/i, "-thumb.webp");
+        im.addEventListener("error", function () { if (im.src.indexOf(src) < 0) im.src = src; });
+        b.appendChild(im);
+        var lastTap = 0;
+        b.addEventListener("dblclick", function () { openCert(src, im.alt); });
+        b.addEventListener("touchend", function (ev) {
+          var t = Date.now(); if (t - lastTap < 350) { ev.preventDefault(); openCert(src, im.alt); } lastTap = t;
+        });
+        b.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCert(src, im.alt); } });
+        row.appendChild(b);
+      });
+      if (row.childNodes.length) { parent.appendChild(row); parent.appendChild(el("p", "cert-hint", T("cert_hint"))); }
+    }
+    var certBox = null, certBack = null;
+    function closeCert() {
+      if (!certBox) return; certBox.remove(); certBox = null; document.body.style.overflow = "";
+      if (certBack) { certBack.focus(); certBack = null; }
+    }
+    function openCert(src, alt) {
+      closeCert(); certBack = document.activeElement;
+      certBox = el("div", "lightbox"); certBox.setAttribute("role", "dialog"); certBox.setAttribute("aria-modal", "true"); certBox.setAttribute("aria-label", alt);
+      var x = el("button", "lb-x", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", T("close"));
+      var im = el("img"); im.src = src; im.alt = alt;
+      certBox.appendChild(im); certBox.appendChild(x);
+      certBox.addEventListener("click", function (ev) { if (ev.target !== im) closeCert(); });
+      document.body.appendChild(certBox); document.body.style.overflow = "hidden"; x.focus();
+    }
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeCert(); });
     var rvN = 0;
     function rv(node) { node.classList.add("rv"); node.style.setProperty("--d", String(rvN++ % 6)); return node; }
     function card(cls) { var c = el("div", "card " + (cls || "")); return c; }
