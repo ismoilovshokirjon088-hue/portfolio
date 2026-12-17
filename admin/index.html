@@ -233,7 +233,7 @@ pre.json { white-space: pre-wrap; }
     programs: { title: "Dasturlar", hint: "Xalqaro dasturlar va a'zoliklar.", name: "Dastur", fields: [
       ["f", "Boshlanish", "date"], ["to", "Tugash (now = hozir)", "date"], ["t", "Nomi", "lt"], ["o", "Tavsif", "ltm"], ["u", "Havola (https://...)", "url"], ["link", "Havola qayerda", "link"]] },
     projects: { title: "Loyihalar", hint: "Havolani shu yerga qo'ying, sayt avtomatik «Ochish» tugmasini ko'rsatadi.", name: "Loyiha", fields: [
-      ["f", "Boshlanish", "date"], ["to", "Tugash (now = hozir)", "date"], ["t", "Nomi", "lt"], ["o", "Tavsif", "ltm"], ["x", "Texnologiyalar (vergul bilan)", "date"], ["u", "Havola (https://...), yopiq repo bo'lsa bo'sh qoldiring", "url"]] },
+      ["f", "Boshlanish", "date"], ["to", "Tugash (now = hozir)", "date"], ["t", "Nomi", "lt"], ["o", "Tavsif", "ltm"], ["x", "Texnologiyalar (vergul bilan)", "date"], ["u", "Havola (https://...), yopiq repo bo'lsa bo'sh qoldiring", "url"], ["pin", "Mahkamlash (ro'yxat boshida)", "pin"]] },
     publications: { title: "Maqolalar", hint: "Har bir maqola uchun to'g'ridan-to'g'ri havola qo'yishingiz mumkin.", name: "Maqola", fields: [
       ["f", "Yil", "date"], ["t", "Sarlavha", "ltm"], ["o", "Mualliflar va jurnal", "ltm"], ["u", "Havola (https://...)", "url"], ["link", "Havola qayerda", "link"]] },
     awards: { title: "Mukofotlar", hint: "Sertifikat va stipendiyalar.", name: "Mukofot", fields: [
@@ -251,6 +251,7 @@ pre.json { white-space: pre-wrap; }
     if (kind === "url") return text(it, k, label, { type: "url", placeholder: "https://" });
     if (kind === "lbl") return select(it, k, label, [["", "Yo'q"], ["online", "Onlayn"]]);
     if (kind === "link") return select(it, k, label, [["", "Alohida «Ochish» tugmasi"], ["title", "Sarlavhaning o'zida"]]);
+    if (kind === "pin") return select(it, k, label, [["", "Yo'q"], ["1", "Ha, eng tepada"]]);
     if (kind === "cat") return select(it, k, label, [["acad", "Akademik"], ["ind", "Sanoat va AI"], ["remote", "Masofaviy"]]);
     return el("div");
   }

@@ -109,7 +109,8 @@
       "b_ho": "Handover",
       "b_kmh": "km/soat",
       "b_speed": "Maksimal tezlik",
-      "b_limit": "{n}-bo'lim: tezlik chegarasi {v} km/soat, o'zgartirish uchun bosing"
+      "b_limit": "{n}-bo'lim: tezlik chegarasi {v} km/soat, o'zgartirish uchun bosing",
+      "pj_pin": "Mahkamlangan"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
@@ -213,7 +214,8 @@
       "b_ho": "Хэндоверы",
       "b_kmh": "км/ч",
       "b_speed": "Макс. скорость",
-      "b_limit": "Участок {n}: ограничение {v} км/ч, нажмите, чтобы изменить"
+      "b_limit": "Участок {n}: ограничение {v} км/ч, нажмите, чтобы изменить",
+      "pj_pin": "Закреплено"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
@@ -317,7 +319,8 @@
       "b_ho": "Handovers",
       "b_kmh": "km/h",
       "b_speed": "Top speed",
-      "b_limit": "Section {n}: speed limit {v} km/h, click to change"
+      "b_limit": "Section {n}: speed limit {v} km/h, click to change",
+      "pj_pin": "Pinned"
     }
   },
   "edu": [
@@ -591,6 +594,19 @@
     }
   ],
   "projects": [
+    {
+      "f": "2026",
+      "to": "now",
+      "pin": "1",
+      "t": "UZTCS and RadioPlanner 3.0",
+      "o": {
+        "uz": "Temir yo'l aloqasi uchun veb-platforma: RadioPlanner 3.0 bilan radio qamrovni rejalashtirish, GIS xarita va marshrutlar, tayanch stansiyalarni sozlash, SCB harakat simulyatori, kiberxavfsizlik va AI diagnostika modullari. Ssenariylarni solishtirish, qamrovni tezlikka qarab tahlil qilish va ilmiy hisobot eksport qilish mumkin. Interfeys o'zbek, rus va ingliz tillarida.",
+        "ru": "Веб-платформа для железнодорожной связи: планирование радиопокрытия в RadioPlanner 3.0, ГИС-карта и маршруты, настройка базовых станций, симулятор движения (СЦБ), модули кибербезопасности и ИИ-диагностики. Можно сравнивать сценарии, анализировать покрытие в зависимости от скорости и экспортировать научные отчёты. Интерфейс на узбекском, русском и английском.",
+        "en": "A web platform for railway communications: radio coverage planning with RadioPlanner 3.0, a GIS map and routes, base station setup, a train movement (signalling) simulator, and cybersecurity and AI diagnostics modules. You can compare scenarios, analyse coverage against train speed and export scientific reports. The interface is in Uzbek, Russian and English."
+      },
+      "x": "Web GIS, WebGL, RF planning, Railway signalling, SaaS",
+      "u": "https://uztcs.uz/"
+    },
     {
       "f": "12.2026",
       "to": "now",

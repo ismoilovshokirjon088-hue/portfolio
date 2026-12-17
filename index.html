@@ -203,6 +203,8 @@ html.js .rv:not(.in) { opacity: 0; transform: translateY(22px); }
 .lamp { display: flex; align-items: center; gap: 9px; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
 .lamp::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lc); box-shadow: 0 0 10px var(--lc); }
 .lamp.go { --lc: var(--go); } .lamp.caution { --lc: var(--caution); }
+.prow.pinned { box-shadow: inset 3px 0 0 var(--signal); }
+.pin { display: inline-block; margin-top: 10px; padding: 2px 8px; border: 1px solid var(--signal); border-radius: 4px; color: var(--signal); font: 600 11.5px/1.5 var(--font-d); }
 .p-main h3 { font: 700 clamp(1.15rem, 2.1vw, 1.5rem)/1.25 var(--font-d); letter-spacing: -0.01em; }
 .p-main p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -705,11 +707,12 @@ html:not(.js) .board { display: none; }
 
     function rProjects() {
       var b = $("projBody"); b.textContent = "";
-      PROJ.forEach(function (it) {
-        var r = el("li", "prow");
+      PROJ.filter(function (it) { return it.pin; }).concat(PROJ.filter(function (it) { return !it.pin; })).forEach(function (it) {
+        var r = el("li", it.pin ? "prow pinned" : "prow");
         var m = el("div", "p-meta"); m.appendChild(el("span", "d", plate(it)));
         var gh = /github\.com/i.test(it.u || "");
         m.appendChild(el("span", "lamp " + (it.u ? "go" : "caution"), T(gh ? "pj_s_code" : (it.u ? "pj_s_app" : "pj_s_priv"))));
+        if (it.pin) m.appendChild(el("span", "pin", T("pj_pin")));
         var mn = el("div", "p-main"); mn.appendChild(titleNode(it, "h3")); if (it.o) mn.appendChild(el("p", null, V(it.o)));
         if (it.x) {
           var tg = el("ul", "tags");
