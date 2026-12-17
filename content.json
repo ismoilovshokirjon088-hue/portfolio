@@ -4,7 +4,8 @@
     "phone": "+998939443133",
     "phoneDisplay": "+998 93 944 31 33",
     "telegram": "https://t.me/Shokirjon16",
-    "linkedin": "https://www.linkedin.com/in/shokirjon-ismoilov-177625224"
+    "linkedin": "https://www.linkedin.com/in/shokirjon-ismoilov-177625224",
+    "scopus": "https://www.scopus.com/authid/detail.uri?authorId=60572253600"
   },
   "ui": {
     "uz": {
@@ -113,7 +114,8 @@
       "pj_pin": "Mahkamlangan",
       "cert": "Sertifikat",
       "cert_hint": "Kattalashtirish uchun ikki marta bosing",
-      "close": "Yopish"
+      "close": "Yopish",
+      "ct_sc": "Scopus profilini ochish"
     },
     "ru": {
       "role": "PhD-исследователь и ассистент, Ташкентский государственный транспортный университет",
@@ -221,7 +223,8 @@
       "pj_pin": "Закреплено",
       "cert": "Сертификат",
       "cert_hint": "Дважды нажмите, чтобы увеличить",
-      "close": "Закрыть"
+      "close": "Закрыть",
+      "ct_sc": "Открыть профиль Scopus"
     },
     "en": {
       "role": "PhD researcher and assistant lecturer, Tashkent State Transport University",
@@ -329,7 +332,8 @@
       "pj_pin": "Pinned",
       "cert": "Certificate",
       "cert_hint": "Double-click to enlarge",
-      "close": "Close"
+      "close": "Close",
+      "ct_sc": "Open Scopus profile"
     }
   },
   "edu": [

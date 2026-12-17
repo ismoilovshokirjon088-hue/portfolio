@@ -10,7 +10,7 @@
 <meta property="og:title" content="Shokirjon Ismoilov">
 <meta property="og:description" content="PhD researcher and assistant lecturer. AI/ML for wireless communications, railway signalling and LTE-R. Tashkent, Uzbekistan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23040A13'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%2338D2FF' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%2338D2FF'%3ESI%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shokirjon Ismoilov","jobTitle":"PhD researcher and assistant lecturer","affiliation":{"@type":"CollegeOrUniversity","name":"Tashkent State Transport University"},"address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"sameAs":["https://www.linkedin.com/in/shokirjon-ismoilov-177625224","https://t.me/Shokirjon16"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shokirjon Ismoilov","jobTitle":"PhD researcher and assistant lecturer","affiliation":{"@type":"CollegeOrUniversity","name":"Tashkent State Transport University"},"address":{"@type":"PostalAddress","addressLocality":"Tashkent","addressCountry":"UZ"},"sameAs":["https://www.linkedin.com/in/shokirjon-ismoilov-177625224","https://t.me/Shokirjon16","https://www.scopus.com/authid/detail.uri?authorId=60572253600"]}</script>
 <script>
 (function () {
   var t = "dark";
@@ -365,6 +365,7 @@ html:not(.js) .board { display: none; }
         <div class="soc">
           <a id="socTg" href="https://t.me/Shokirjon16" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6L22.9 4.6c.2-.8-.6-1.4-1.4-1.1Z"/><path d="m7.5 14 10-6.3"/></svg></a>
           <a id="socLi" href="https://www.linkedin.com/in/shokirjon-ismoilov-177625224" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.8v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg></a>
+          <a id="socSc" href="https://www.scopus.com/authid/detail.uri?authorId=60572253600" target="_blank" rel="noopener" aria-label="Scopus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M11 8.6c-.6-.6-1.4-.9-2.3-.9-1.2 0-2.1.7-2.1 1.7 0 2.4 4.6 1.4 4.6 3.9 0 1.1-1 1.8-2.3 1.8-1 0-1.9-.4-2.5-1"/><path d="M17.6 11.2a2.2 2.2 0 1 0 0 3.2"/></svg></a>
           <a id="socMail" href="#contact" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5.5L20 8"/></svg></a>
           <a id="socPhone" href="#contact" aria-label="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.4 3.8-1.8 1.4a11 11 0 0 0 5.4 5.4l1.4-1.8 3.8 1.4v2.7a2 2 0 0 1-2.2 2 15.5 15.5 0 0 1-13.6-13.6 2 2 0 0 1 2-2.2Z"/></svg></a>
         </div>
@@ -614,7 +615,7 @@ html:not(.js) .board { display: none; }
   function boot(C) {
     var I18N = C.ui, EDU = C.edu, EXP = C.exp, PROG = C.programs, PROJ = C.projects,
         PUB = C.publications, AWARDS = C.awards, LANGS = C.languages;
-    var EMAIL = C.contact.email, LINKEDIN = C.contact.linkedin, TELEGRAM = C.contact.telegram,
+    var EMAIL = C.contact.email, LINKEDIN = C.contact.linkedin, TELEGRAM = C.contact.telegram, SCOPUS = C.contact.scopus || "",
         PHONE_RAW = C.contact.phone, PHONE_FMT = C.contact.phoneDisplay || C.contact.phone;
     var lang = "uz";
     function T(key) { var d = I18N[lang]; return d[key] != null ? d[key] : I18N.uz[key]; }
@@ -830,7 +831,9 @@ html:not(.js) .board { display: none; }
       pb.addEventListener("click", function () { copyText(PHONE_RAW, "toast_phone", $("phoneTxt")); });
       var tg = link(T("ct_tg"), TELEGRAM); tg.className = "btn btn-ghost mag";
       var li = link(T("ct_li"), LINKEDIN); li.className = "btn btn-ghost mag";
-      [mb, pb, tg, li].forEach(function (x) { row.appendChild(x); });
+      var items = [mb, pb, tg, li];
+      if (/^https?:\/\//i.test(SCOPUS)) { var sc = link(T("ct_sc"), SCOPUS); sc.className = "btn btn-ghost mag"; items.push(sc); }
+      items.forEach(function (x) { row.appendChild(x); });
       bindMagnets(row);
     }
 
@@ -1215,6 +1218,7 @@ html:not(.js) .board { display: none; }
     /* ---------- Contact links from content.json ---------- */
     if (/^https?:\/\//i.test(TELEGRAM)) $("socTg").href = TELEGRAM;
     if (/^https?:\/\//i.test(LINKEDIN)) $("socLi").href = LINKEDIN;
+    if (/^https?:\/\//i.test(SCOPUS)) $("socSc").href = SCOPUS; else $("socSc").style.display = "none";
 
     /* ---------- Reveal, spotlight, active section, timeline rail ---------- */
     var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
